@@ -141,7 +141,7 @@ button,input,select{font:inherit;color:inherit}
 .tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
 .tools .search{flex:1 1 220px;min-width:0;height:38px;border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:0 12px}
 .roster{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.rhead,.row{display:grid;grid-template-columns:54px minmax(190px,1.5fr) 62px 140px 74px minmax(170px,1.4fr) 76px;gap:8px;align-items:center;padding:7px 10px}
+.rhead,.row{display:grid;grid-template-columns:54px minmax(190px,1.5fr) 62px 140px 74px minmax(170px,1.4fr) 156px;gap:8px;align-items:center;padding:7px 10px}
 .rhead{background:var(--surface-2);font-size:13px;color:var(--ink-2);position:sticky;top:env(safe-area-inset-top,0px);z-index:2}
 .row{border-top:1px solid var(--line);background:var(--surface)}
 .row[data-s="called"]{box-shadow:inset 3px 0 0 var(--called)}
@@ -157,6 +157,19 @@ button,input,select{font:inherit;color:inherit}
 .vflag{display:inline-block;margin-left:6px;font-size:12px;background:var(--warn-bg);color:var(--warn-ink);border-radius:5px;padding:0 6px;cursor:help}
 .det{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 12px;padding:10px 0 6px;border-top:1px dashed var(--line)}
 .det[hidden],.vflag[hidden],.row[hidden]{display:none}
+.cmore-wrap{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.btn.sm{height:32px;padding:0 10px;font-size:13px}
+.rep{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 12px;padding:10px 0 6px;border-top:1px dashed var(--line)}
+.rep[hidden]{display:none}
+.rep label{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--ink-2)}
+.rep select,.rep input{height:34px;border:1px solid var(--line-strong);background:var(--surface);border-radius:7px;padding:0 8px;min-width:0;width:100%;font-size:14px}
+.rep .wide{grid-column:1/-1}
+.rep .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pend{display:inline-block;margin-left:6px;font-size:12px;background:var(--accent-soft);color:var(--accent);border-radius:5px;padding:0 6px}
+.pend[hidden]{display:none}
+.rv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rv:first-child{border-top:0}
+.rv .acts{display:flex;gap:8px}
 .det label{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--ink-2)}
 .det .wide{grid-column:1/-1}
 .addbox{display:grid;grid-template-columns:minmax(160px,2fr) 90px minmax(150px,2fr) auto;gap:8px;align-items:end}
@@ -272,10 +285,18 @@ button,input,select{font:inherit;color:inherit}
     <div id="demand"></div>
   </section>
 
+  <section class="panel" id="reviewPanel" aria-labelledby="h-review" hidden>
+    <header>
+      <h2 id="h-review">คำขอแจ้งอัปเดตที่รออนุมัติ <span class="tag" id="reviewCount">0</span></h2>
+      <p class="hint">ผู้เข้าชมแจ้งสถานะ รอบ หรือสถานที่ของคนที่ยังรอเรียก ข้อมูลจะขึ้นในหน้าเมื่อคุณกดอนุมัติ และแก้ได้เฉพาะคนที่ยังอยู่ในสถานะรอเรียก</p>
+    </header>
+    <div id="reviewList"></div>
+  </section>
+
   <section class="panel" aria-labelledby="h-roster">
     <header>
       <h2 id="h-roster">รายชื่อและสถานที่เรียกบรรจุ</h2>
-      <p class="hint">ดูสถานะ รอบ และหน่วยงานของแต่ละคน ปุ่ม “แก้ไข” เปิดดูจังหวัด เป้าหมาย คะแนน และหมายเหตุ (แก้ไขไม่ได้ในหน้านี้)</p>
+      <p class="hint">ดูสถานะ รอบ และหน่วยงานของแต่ละคน กด “แจ้งอัปเดต” ที่แถวของคนที่ยังรอเรียกเพื่อเสนอข้อมูลใหม่ ข้อมูลจะขึ้นหลังเจ้าของหน้าอนุมัติ ส่วนรายชื่อที่เรียกบรรจุไปแล้วแก้ไม่ได้ในหน้านี้</p>
     </header>
     <div class="tools">
       <input class="search" id="q" type="search" placeholder="ค้นหาชื่อ เลขสอบ ลำดับ หรือหน่วยงาน" aria-label="ค้นหา">
@@ -308,11 +329,12 @@ button,input,select{font:inherit;color:inherit}
   <footer class="foot">
     <p><b>ที่มาของข้อมูล</b> รายชื่อและลำดับมาจากประกาศบัญชีผู้สอบแข่งขันได้ฉบับ 27 ก.ค. 2569 (ศูนย์สอบ จ.นครปฐม) ส่วนรอบ สถานที่เรียกบรรจุ และคะแนนมาจากชีตสถิติการบรรจุปี 2568 ที่ผู้สอบช่วยกันกรอก ยังไม่ได้ยืนยันกับหน่วยงาน แถวที่มีป้าย “ตรวจ” คือจุดที่ชีตขัดกันเอง</p>
     <p><b>ทำไมมีคนนอกบัญชีใหม่</b> กสถ. ยกเลิกบัญชีเดิมและจัดลำดับใหม่เมื่อ 27 ก.ค. 2569 หลังตรวจพบคะแนนบางรายไม่ตรงกับกระดาษคำตอบ ผู้ที่ไม่ผ่านเกณฑ์ขั้นต่ำ ภาค ก และ ข ถูกตัดออกจากบัญชี อ่านเพิ่มที่ <a href="https://www.thaipbs.or.th/news/content/508558" target="_blank" rel="noopener">Thai PBS</a> และ <a href="https://www.bangkokbiznews.com/politics/1245112" target="_blank" rel="noopener">กรุงเทพธุรกิจ</a></p>
-    <p><b>การคาดการณ์</b> เป็นการประมาณจากจังหวะที่ผ่านมา ไม่ใช่คำตอบจากหน่วยงาน อายุบัญชีและวันเริ่มนับต้องตรวจกับประกาศ กสถ. ฉบับจริง ข้อมูลในหน้านี้อ่านจากไฟล์ data.json และเปลี่ยนเมื่อมีการอัปเดตไฟล์ใน repo เท่านั้น</p>
+    <p><b>การคาดการณ์</b> เป็นการประมาณจากจังหวะที่ผ่านมา ไม่ใช่คำตอบจากหน่วยงาน อายุบัญชีและวันเริ่มนับต้องตรวจกับประกาศ กสถ. ฉบับจริง รายชื่อและสถานะหลักอ่านจากไฟล์ data.json ซึ่งเจ้าของอัปเดตเอง ส่วนข้อมูลที่ผู้เข้าชมแจ้งและเจ้าของอนุมัติแล้วจะแสดงทับเฉพาะคนที่ยังอยู่ในสถานะรอเรียก (แถวที่มีป้าย “ตรวจ”) และยังไม่ได้ยืนยันกับหน่วยงาน</p>
   </footer>
 </div>
 <div class="tip" id="tip" hidden></div>
 
+<script src="config.js"></script>
 <script>
 (function(){
 'use strict';
@@ -322,7 +344,7 @@ var DEFAULTS = {listDate:'2026-04-04', expiry:'2028-04-03', rpy:null, perRound:n
 var state = {
   db:null, people:new Map(), rounds:new Map(), settings:Object.assign({}, DEFAULTS), settingsExists:false,
   loaded:{people:false, rounds:false}, readOnly:false, filter:'all', q:'', group:'place',
-  pending:0, myRank:null
+  pending:0, myRank:null, canEdit:true, isOwner:false, uid:null, my:{}, reports:new Map()
 };
 
 function $(s,r){return (r||document).querySelector(s);}
@@ -396,7 +418,7 @@ var renderQueued=false;
 function scheduleRender(){ if(renderQueued) return; renderQueued=true; requestAnimationFrame(function(){ renderQueued=false; renderAll(); }); }
 function renderAll(){
   var st=stats(), fc=forecast(st);
-  renderKpis(st); renderSeats(st,fc); renderForecast(st,fc); renderRounds(st); renderPlaces(st); renderDemand(st); renderLastEdit(st);
+  renderKpis(st); renderSeats(st,fc); renderForecast(st,fc); renderRounds(st); renderPlaces(st); renderDemand(st); renderLastEdit(st); renderReview();
   refreshRoundOptions(st); refreshPlaceList(st); applyFilter();
 }
 function renderKpis(st){
@@ -563,15 +585,17 @@ function buildRow(id){
   var row=h('div',{class:'row',role:'listitem','data-id':id});
   var cRank=h('div',{class:'c-rank'});
   var nameB=h('b'), meta=h('small'), flag=h('span',{class:'vflag',text:'ตรวจ'}); flag.hidden=true;
-  var cName=h('div',{class:'c-name'},[h('span',null,[nameB,flag]),meta]);
+  var pend=h('span',{class:'pend',text:'ส่งแจ้งแล้ว รออนุมัติ'}); pend.hidden=true;
+  var cName=h('div',{class:'c-name'},[h('span',null,[nameB,flag,pend]),meta]);
   var cScore=h('div',{class:'c-score num small muted'});
   var sel=h('select',{'aria-label':'สถานะ'}); ['waiting','called','waived','revoked'].forEach(function(k){ sel.appendChild(h('option',{value:k,text:STATUS_LABEL[k]})); });
   var rsel=h('select',{'aria-label':'รอบ'});
   var place=h('input',{type:'text',list:'placeList',placeholder:'หน่วยงาน เช่น อบจ.นครปฐม','aria-label':'สถานที่เรียกบรรจุ'});
   var more=h('button',{class:'btn',type:'button','aria-expanded':'false',text:'แก้ไข'});
-  var cStatus=h('div',{class:'c-status'},[sel]), cRound=h('div',{class:'c-round'},[rsel]), cPlace=h('div',{class:'c-place'},[place]), cMore=h('div',{class:'c-more'},[more]);
+  var rbtn=h('button',{class:'btn primary sm',type:'button','aria-expanded':'false',text:'แจ้งอัปเดต'}); rbtn.hidden=true;
+  var cStatus=h('div',{class:'c-status'},[sel]), cRound=h('div',{class:'c-round'},[rsel]), cPlace=h('div',{class:'c-place'},[place]), cMore=h('div',{class:'c-more cmore-wrap'},[rbtn,more]);
   row.appendChild(cRank); row.appendChild(cName); row.appendChild(cScore); row.appendChild(cStatus); row.appendChild(cRound); row.appendChild(cPlace); row.appendChild(cMore);
-  var o={row:row,cRank:cRank,nameB:nameB,meta:meta,flag:flag,cScore:cScore,sel:sel,rsel:rsel,place:place,more:more,det:null,detInputs:null};
+  var o={row:row,cRank:cRank,nameB:nameB,meta:meta,flag:flag,cScore:cScore,sel:sel,rsel:rsel,place:place,more:more,rbtn:rbtn,pend:pend,rep:null,repF:null,det:null,detInputs:null};
   sel.addEventListener('change',function(){
     var patch={status:sel.value};
     var p=state.people.get(id)||{};
@@ -582,8 +606,91 @@ function buildRow(id){
   place.addEventListener('input',function(){ save('people',id,{place:place.value.trim()}); });
   place.addEventListener('change',function(){ var p=state.people.get(id)||{}; var pv=guessProv(place.value.trim()); var patch={place:place.value.trim()}; if(pv&&!p.placeProv) patch.placeProv=pv; save('people',id,patch,{now:true}); });
   more.addEventListener('click',function(){ toggleDetail(id); });
+  rbtn.addEventListener('click',function(){ toggleReport(id); });
   rowEls.set(id,o);
   return o;
+}
+function fillRoundSel(sel){
+  var st=state._st||stats(); var n=Math.max(st.maxRound,1)+1; var keep=sel.value;
+  sel.innerHTML=''; sel.appendChild(h('option',{value:'',text:'เลือกรอบ'}));
+  for(var i=1;i<=n;i++) sel.appendChild(h('option',{value:String(i),text:'รอบ '+i+(i===n?' (รอบใหม่)':'')}));
+  sel.value=keep;
+}
+function toggleReport(id){
+  var o=rowEls.get(id); if(!o.rep) buildReport(id,o);
+  var open=o.rep.hidden; o.rep.hidden=!open; o.rbtn.setAttribute('aria-expanded',String(open)); o.rbtn.textContent=open?'ปิด':'แจ้งอัปเดต';
+  if(open) fillRoundSel(o.repF.round);
+}
+function buildReport(id,o){
+  var rep=h('div',{class:'rep'}), F={};
+  function lab(text,ctrl,cls){ rep.appendChild(h('label',{class:cls||''},[text,ctrl])); return ctrl; }
+  F.status=lab('สถานะที่พบ',h('select',{'aria-label':'สถานะที่พบ'}));
+  [['called','เรียกบรรจุแล้ว'],['waived','สละสิทธิ์/ไม่รายงานตัว'],['revoked','ถูกตัดสิทธิ์ (ข้ามลำดับ)']].forEach(function(x){ F.status.appendChild(h('option',{value:x[0],text:x[1]})); });
+  F.round=lab('รอบที่เรียก',h('select',{'aria-label':'รอบที่เรียก'}));
+  F.place=lab('สถานที่เรียกบรรจุ',h('input',{type:'text',list:'placeList',maxlength:'80',placeholder:'เช่น อบจ.นครปฐม','aria-label':'สถานที่เรียกบรรจุ'}));
+  F.note=lab('ที่มา/หมายเหตุ (ไม่บังคับ)',h('input',{type:'text',maxlength:'200',placeholder:'เช่น ประกาศของหน่วยงานวันที่…','aria-label':'ที่มาหรือหมายเหตุ'}),'wide');
+  var acts=h('div',{class:'acts'}); F.send=h('button',{class:'btn primary',type:'button',text:'ส่งให้ตรวจ'}); F.msg=h('span',{class:'hint',role:'status'});
+  acts.appendChild(F.send); acts.appendChild(F.msg); rep.appendChild(acts);
+  F.send.addEventListener('click',function(){ submitReport(id,F); });
+  o.row.appendChild(rep); o.rep=rep; o.repF=F; rep.hidden=true;
+}
+function submitReport(id,F){
+  var p=state.people.get(id), msg=F.msg;
+  if(!state.api){ msg.textContent='ยังไม่ได้ตั้งค่าที่รับข้อมูล'; return; }
+  if(!p||p.status!=='waiting'||!p.onList){ msg.textContent='คนนี้ไม่ได้อยู่ในสถานะรอเรียกแล้ว จึงแจ้งอัปเดตไม่ได้'; return; }
+  var st=F.status.value, rd=F.round.value?+F.round.value:null, pl=F.place.value.trim();
+  if(st==='called'&&(!rd||!pl)){ msg.textContent='กรุณาเลือกรอบและกรอกสถานที่เรียกบรรจุ'; return; }
+  var body={rank:p.rank,name:p.name,status:st,round:rd,place:st==='called'?pl:'',note:F.note.value.trim().slice(0,200),website:''};
+  F.send.disabled=true; msg.textContent='กำลังส่ง…';
+  fetch(state.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!j||!j.ok) throw new Error(j&&j.error||'fail');
+      state.my[id]=true; safeLS('set','crz3ct.sent',JSON.stringify(state.my)); patchRow(id);
+      msg.textContent='ส่งแล้ว ข้อมูลจะขึ้นในหน้านี้หลังเจ้าของหน้าอนุมัติ';
+    })
+    .catch(function(e){ msg.textContent=(e&&e.message==='rate_limited')?'ส่งถี่เกินไป รอสักครู่แล้วลองใหม่':'ส่งไม่สำเร็จ ลองอีกครั้ง'; })
+    .then(function(){ F.send.disabled=false; });
+}
+function renderReview(){
+  var box=$('#reviewPanel'); if(!state.isOwner){ box.hidden=true; return; }
+  var items=[]; state.reports.forEach(function(d,uid){ var u=(d&&d.updates)||{}; Object.keys(u).forEach(function(pid){ items.push({uid:uid,pid:pid,e:u[pid]}); }); });
+  items.sort(function(a,b){ return (a.e.rank||0)-(b.e.rank||0)||String(a.e.at).localeCompare(String(b.e.at)); });
+  box.hidden=false; $('#reviewCount').textContent=String(items.length);
+  var list=$('#reviewList'); list.textContent='';
+  if(!items.length){ list.appendChild(h('div',{class:'empty',text:'ยังไม่มีคำขอที่รออนุมัติ'})); return; }
+  items.forEach(function(it){
+    var p=state.people.get(it.pid), e=it.e, ok=!!(p&&p.onList&&p.status==='waiting');
+    var txt='ลำดับ '+(e.rank||'?')+' '+(e.name||'')+' แจ้งว่า '+(STATUS_LABEL[e.status]||e.status)+(e.round?(' รอบ '+e.round):'')+(e.place?(' ที่ '+e.place):'')+(e.note?(' · '+e.note):'');
+    var left=h('div',{class:'small'},[h('div',{text:txt})]);
+    if(!ok) left.appendChild(h('div',{class:'hint',text:'คนนี้ไม่ได้อยู่ในสถานะรอเรียกแล้ว จึงอนุมัติไม่ได้ กดปฏิเสธเพื่อลบคำขอ'}));
+    var a=h('button',{class:'btn primary sm',type:'button',text:'อนุมัติ'}); a.disabled=!ok;
+    var r=h('button',{class:'btn sm',type:'button',text:'ปฏิเสธ'});
+    a.addEventListener('click',function(){ approve(it,a,r); });
+    r.addEventListener('click',function(){ r.disabled=true; dropReport(it).catch(function(err){ r.disabled=false; onWriteError(err); }); });
+    list.appendChild(h('div',{class:'rv'},[left,h('div',{class:'acts'},[a,r])]));
+  });
+}
+function dropReport(it){
+  var d=state.reports.get(it.uid)||{}; var next=Object.assign({},d.updates||{}); delete next[it.pid];
+  return state.db.doc('reports/'+it.uid).set({updates:next});
+}
+function approve(it,a,r){
+  var p=state.people.get(it.pid); if(!p||p.status!=='waiting') return; var e=it.e;
+  a.disabled=r.disabled=true;
+  var called=e.status==='called', done=called||e.status==='waived';
+  var patch={status:e.status,round:done?(e.round||null):null,place:called?(e.place||''):'',updatedAt:new Date().toISOString()};
+  var pv=called&&e.place?guessProv(e.place):''; if(pv) patch.placeProv=pv;
+  if(e.note) patch.note=(p.note?p.note+' | ':'')+'ผู้ใช้แจ้ง: '+e.note;
+  upsert('people',it.pid,patch).then(function(){ return dropReport(it); }).then(function(){ setSync('ok','อนุมัติแล้ว'); },function(err){ a.disabled=r.disabled=false; onWriteError(err); });
+}
+function onReports(snap){
+  snap.docChanges().forEach(function(ch){ if(ch.type==='removed') state.reports.delete(ch.doc.id); else state.reports.set(ch.doc.id,ch.doc.data()); });
+  renderReview();
+}
+function onMyReport(snap){
+  state.my=(snap.exists&&snap.data()&&snap.data().updates)||{};
+  rowEls.forEach(function(o,id){ patchRow(id); });
 }
 function currentRound(){ var st=stats(); return st.maxRound||1; }
 function guessProv(pl){ var best=''; state.people.forEach(function(p){ if(p.place===pl&&p.placeProv) best=p.placeProv; }); return best; }
@@ -628,6 +735,10 @@ function patchRow(id){
   if(document.activeElement!==o.rsel) { buildRoundOptions(o.rsel,p.round); }
   if(document.activeElement!==o.place && o.place.value!==(p.place||'')) o.place.value=p.place||'';
   o.sel.disabled=o.rsel.disabled=o.place.disabled=ro;
+  var canReport=!state.canEdit&&!!p.onList&&p.status==='waiting';
+  o.rbtn.hidden=!(canReport&&state.uid);
+  if(!canReport&&o.rep&&!o.rep.hidden){ o.rep.hidden=true; o.rbtn.setAttribute('aria-expanded','false'); o.rbtn.textContent='แจ้งอัปเดต'; }
+  o.pend.hidden=!(canReport&&state.my[id]);
   if(o.detInputs){
     Object.keys(o.detInputs).forEach(function(k){ var inp=o.detInputs[k]; if(document.activeElement===inp) return; var v=p[k]; inp.value=(v==null?'':v); inp.disabled=ro; });
   }
@@ -700,7 +811,7 @@ function onWriteError(e){
   var code=e&&e.code;
   if(code==='invalid_argument'||code==='not_granted'||code==='revoked'){
     state.readOnly=true; setSync('err','ดูได้อย่างเดียว');
-    var b=$('#banner'); b.hidden=false; b.className='banner err'; b.textContent='บัญชีนี้บันทึกข้อมูลไม่ได้ จึงเปลี่ยนเป็นโหมดดูอย่างเดียว ขอให้เจ้าของเพิ่มสิทธิ์ผู้ร่วมแก้ไข (Contributor) ในเมนูแชร์ แล้วโหลดหน้านี้ใหม่';
+    var b=$('#banner'); b.hidden=false; b.className='banner err'; b.textContent='บันทึกข้อมูลโดยตรงไม่ได้ ถ้าคุณไม่ใช่ผู้แก้ไข ให้ใช้ปุ่ม “แจ้งอัปเดต” ที่แถวของคนที่ยังรอเรียก หรือขอสิทธิ์จากเจ้าของหน้าแล้วโหลดหน้านี้ใหม่';
     rowEls.forEach(function(o,id){ patchRow(id); });
     ['fListDate','fExpiry','fRpy','fPer','aAdd','addRound'].forEach(function(x){ var el=document.getElementById(x); if(el) el.disabled=true; });
   } else { setSync('err','บันทึกไม่สำเร็จ ลองอีกครั้ง'); }
@@ -718,7 +829,7 @@ function onPeople(snap){
   state.loaded.people=true; clearTimeout(state._slow);
   if(structural) reorderRows();
   snap.docChanges().forEach(function(ch){ if(ch.type!=='removed') patchRow(ch.doc.id); });
-  if(!snap.metadata.fromCache) { if(!state.pending) setSync(state.readOnly?'err':'ok',state.readOnly?'ดูได้อย่างเดียว':'ซิงก์แล้ว'); $('#banner').hidden=state.readOnly?false:true; }
+  if(!snap.metadata.fromCache) { if(!state.pending) setSync('ok','ซิงก์แล้ว'); if(!state.readOnly) $('#banner').hidden=true; }
   if(!state.people.size){ $('#rows').innerHTML='<div class="empty" style="margin:12px">ยังไม่มีรายชื่อในฐานข้อมูลนี้</div>'; }
   scheduleRender();
 }
@@ -764,7 +875,9 @@ function bindUi(){
 /* ---------- boot (static copy: reads data.json, read-only) ---------- */
 async function boot(){
   bindUi();
-  state.readOnly=true;
+  state.readOnly=true; state.canEdit=false;
+  state.api=(window.CRZ3CT_API||'').trim(); state.uid=state.api?'web':null;
+  try{ state.my=JSON.parse(safeLS('get','crz3ct.sent')||'{}')||{}; }catch(e){ state.my={}; }
   ['aAdd','addRound'].forEach(function(id){ var el=document.getElementById(id); if(el){ var d=el.closest('details'); if(d) d.hidden=true; else el.hidden=true; } });
   var res;
   try{ res=await fetch('data.json',{cache:'no-cache'}); if(!res.ok) throw new Error(res.status); res=await res.json(); }
@@ -774,13 +887,30 @@ async function boot(){
     $('#rows').innerHTML='<div class="empty" style="margin:12px">ยังไม่มีข้อมูลให้แสดง</div>';
     return;
   }
+  var applied=0;
+  if(state.api){
+    try{
+      var ctl=new AbortController(), tm=setTimeout(function(){ ctl.abort(); },8000);
+      var r2=await fetch(state.api+(state.api.indexOf('?')>=0?'&':'?')+'action=approved',{signal:ctl.signal}); clearTimeout(tm);
+      var j2=await r2.json(); var byRank={};
+      ((j2&&j2.updates)||[]).forEach(function(u){ if(u&&['called','waived','revoked'].indexOf(u.status)>=0&&+u.rank>=1&&+u.rank<=121) byRank[+u.rank]=u; });
+      res.people.forEach(function(d){
+        var x=d.data, u=x&&x.onList&&x.status==='waiting'&&byRank[x.rank];
+        if(!u) return;
+        var rd=(+u.round>=1&&+u.round<=30)?Math.floor(+u.round):null, called=u.status==='called';
+        d.data=Object.assign({},x,{status:u.status,round:(called||u.status==='waived')?rd:null,place:called?String(u.place||'').slice(0,80):'',verify:true,
+          note:(x.note?x.note+' | ':'')+'ผู้ใช้แจ้ง เจ้าของอนุมัติแล้ว ยังไม่ได้ยืนยันกับหน่วยงาน'+(u.note?(': '+String(u.note).slice(0,200)):'')});
+        applied++;
+      });
+    }catch(e){ /* ใช้ข้อมูลจาก data.json อย่างเดียว */ }
+  }
   function snap(arr){ return {docChanges:function(){ return arr.map(function(d){ return {type:'added',doc:{id:d.id,data:function(){ return d.data; }}}; }); },metadata:{fromCache:false}}; }
   var when=new Date(res.exportedAt);
   var label='ข้อมูล ณ '+when.toLocaleString('th-TH',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
   onRounds(snap(res.rounds));
   onSettings({exists:true,data:function(){ return res.settings; }});
   onPeople(snap(res.people));
-  var b2=$('#banner'); b2.hidden=false; b2.className='banner'; b2.textContent='นี่คือสำเนาอ่านอย่างเดียว '+label+' ต้องการแก้ไขข้อมูล ให้ใช้แดชบอร์ดต้นฉบับใน Claude';
+  var b2=$('#banner'); b2.hidden=false; b2.className='banner'; b2.textContent='ข้อมูลหลักเป็นสำเนาอ่านอย่างเดียว '+label+(state.api?' กด “แจ้งอัปเดต” ที่แถวของคนที่ยังรอเรียกเพื่อเสนอข้อมูลใหม่ เจ้าของหน้าจะตรวจก่อนขึ้น':'')+(applied?(' · มี '+applied+' รายการที่ผู้ใช้แจ้งและอนุมัติแล้ว (ป้าย “ตรวจ”)'):'');
   setSync('ok',label);
 }
 boot();
