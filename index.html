@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="สำเนาอ่านอย่างเดียวของแดชบอร์ดบัญชีผู้สอบแข่งขันได้ นักวิชาการคอมพิวเตอร์ ภาคกลาง เขต 3">
 <title>บัญชีนักวิชาการคอมพิวเตอร์ กลาง 3</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a5fb4'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EC3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600&display=swap">
 <style>
 /* Layout: one working column. Summary first (counts + 121-seat strip + forecast), then rounds, places, demand, and the editable roster last. */
@@ -152,11 +153,13 @@ button,input,select{font:inherit;color:inherit}
 .c-name{min-width:0;display:flex;flex-direction:column}
 .c-name b{font-weight:500;overflow-wrap:anywhere}
 .c-name small{color:var(--ink-3);font-size:12.5px}
-.row select,.row input[type=text],.row input[type=number],.det input{height:34px;border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:0 8px;min-width:0;width:100%;font-size:14px}
-.row select:hover,.row input:hover{border-color:var(--line-strong)}
+.row select,.row input[type=text],.row input[type=number],.det input,.det select{height:34px;border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:0 8px;min-width:0;width:100%;font-size:14px}
+.row select:hover:not(:disabled),.row input:hover:not(:disabled),.det select:hover:not(:disabled),.det input:hover:not(:disabled){border-color:var(--line-strong)}
+.row select:disabled,.row input:disabled,.det input:disabled,.det select:disabled,.rep select:disabled,.rep input:disabled{opacity:.68;background:var(--surface-2);cursor:not-allowed}
 .vflag{display:inline-block;margin-left:6px;font-size:12px;background:var(--warn-bg);color:var(--warn-ink);border-radius:5px;padding:0 6px;cursor:help}
 .det{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 12px;padding:10px 0 6px;border-top:1px dashed var(--line)}
 .det[hidden],.vflag[hidden],.row[hidden]{display:none}
+.det .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:4px}
 .cmore-wrap{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .btn.sm{height:32px;padding:0 10px;font-size:13px}
 .rep{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 12px;padding:10px 0 6px;border-top:1px dashed var(--line)}
@@ -167,6 +170,10 @@ button,input,select{font:inherit;color:inherit}
 .rep .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pend{display:inline-block;margin-left:6px;font-size:12px;background:var(--accent-soft);color:var(--accent);border-radius:5px;padding:0 6px}
 .pend[hidden]{display:none}
+.locbadge{display:inline-block;margin-left:6px;font-size:12px;background:var(--accent-soft);color:var(--accent);border-radius:5px;padding:0 6px}
+.locbadge[hidden]{display:none}
+.localbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.localbar .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .rv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .rv:first-child{border-top:0}
 .rv .acts{display:flex;gap:8px}
@@ -202,7 +209,7 @@ button,input,select{font:inherit;color:inherit}
     <div class="titles">
       <span class="eyebrow">ภาคกลาง เขต 3 (23) · ตำแหน่ง นักวิชาการคอมพิวเตอร์ (205) · บัญชีลงวันที่ 27 ก.ค. 2569</span>
       <h1>บัญชีนักวิชาการคอมพิวเตอร์ กลาง 3</h1>
-      <p class="muted">ใครได้รับเรียกบรรจุที่ไหน รอบไหน และบัญชีจะถูกเรียกหมดก่อนหมดอายุหรือไม่ หน้านี้เป็นสำเนาอ่านอย่างเดียวของแดชบอร์ดที่แก้ไขได้</p>
+      <p class="muted">ใครได้รับเรียกบรรจุที่ไหน รอบไหน และบัญชีจะถูกเรียกหมดก่อนหมดอายุหรือไม่ ผู้ที่ยังรอเรียกบรรจุ (รอบ 6 เป็นต้นไป) สามารถแก้ไขและแจ้งอัปเดตข้อมูลเพิ่มเติมได้</p>
     </div>
     <div class="sync">
       <span class="pill" id="syncPill" data-s="idle"><span class="dot"></span><span id="syncText">กำลังเชื่อมต่อ…</span></span>
@@ -260,7 +267,7 @@ button,input,select{font:inherit;color:inherit}
       <div id="roundChart"></div>
       <div class="legend" id="roundLegend"></div>
       <div class="scroll-x"><table class="rtable" id="rtable"></table></div>
-      <div><button class="btn" id="addRound" type="button">+ เพิ่มรอบถัดไป</button></div>
+      <div><button class="btn" id="addRound" type="button">+ เพิ่มรอบถัดไป (รอบ 6+)</button></div>
     </section>
 
     <section class="panel" aria-labelledby="h-places">
@@ -280,7 +287,7 @@ button,input,select{font:inherit;color:inherit}
   <section class="panel" aria-labelledby="h-demand">
     <header>
       <h2 id="h-demand">คนที่ยังรอ อยากไปที่ไหน</h2>
-      <p class="hint">รวมจากช่อง “เป้าหมาย 1–3” ของผู้ที่ยังรอเรียก เพิ่มได้ในปุ่ม “แก้ไข” ของแต่ละแถว</p>
+      <p class="hint">รวมจากช่อง “เป้าหมาย 1–3” (จังหวัด) ของผู้ที่ยังรอเรียก กดปุ่ม “แก้ไข” หรือ “แจ้งอัปเดต” ที่แถวของผู้ที่ยังรอเรียกเพื่อเพิ่มหรือแก้ไขได้ทันที</p>
     </header>
     <div id="demand"></div>
   </section>
@@ -296,10 +303,10 @@ button,input,select{font:inherit;color:inherit}
   <section class="panel" aria-labelledby="h-roster">
     <header>
       <h2 id="h-roster">รายชื่อและสถานที่เรียกบรรจุ</h2>
-      <p class="hint">ดูสถานะ รอบ และหน่วยงานของแต่ละคน กด “แจ้งอัปเดต” ที่แถวของคนที่ยังรอเรียกเพื่อเสนอข้อมูลใหม่ ข้อมูลจะขึ้นหลังเจ้าของหน้าอนุมัติ ส่วนรายชื่อที่เรียกบรรจุไปแล้วแก้ไม่ได้ในหน้านี้</p>
+      <p class="hint">ผู้ที่ยังรอเรียกบรรจุ (รอบ 6 เป็นต้นไป) สามารถแก้ไขสถานะ รอบ สถานที่ จังหวัดเป้าหมาย 1–3 คะแนน และหมายเหตุได้ทันทีในหน้านี้ (บันทึกในเบราว์เซอร์พร้อมส่งออก data.json) หรือกด “แจ้งอัปเดต” เพื่อส่งเข้า Google Sheet ส่วนรายชื่อที่เรียกบรรจุไปแล้วในรอบ 1–5 แก้ไม่ได้</p>
     </header>
     <div class="tools">
-      <input class="search" id="q" type="search" placeholder="ค้นหาชื่อ เลขสอบ ลำดับ หรือหน่วยงาน" aria-label="ค้นหา">
+      <input class="search" id="q" type="search" placeholder="ค้นหาชื่อ เลขสอบ ลำดับ จังหวัด หรือหน่วยงาน" aria-label="ค้นหา">
       <div class="seg" role="group" aria-label="กรองสถานะ" id="filters">
         <button type="button" data-f="all" aria-pressed="true">ทั้งหมด</button>
         <button type="button" data-f="waiting" aria-pressed="false">รอเรียก</button>
@@ -310,11 +317,19 @@ button,input,select{font:inherit;color:inherit}
       </div>
       <span class="small muted" id="shown"></span>
     </div>
+    <div class="localbar" id="localBar">
+      <span id="localInfo" class="muted">แก้ไขข้อมูลผู้ที่ยังรอเรียก (รอบ 6 เป็นต้นไป) ได้ทันที ระบบจะบันทึกไว้ในเครื่องนี้</span>
+      <div class="acts">
+        <button class="btn sm primary" id="exportBtn" type="button">ส่งออก data.json</button>
+        <button class="btn sm" id="clearLocalBtn" type="button" hidden>ล้างการแก้ไขในเครื่อง</button>
+      </div>
+    </div>
     <div class="roster" id="roster" role="list">
       <div class="rhead" aria-hidden="true"><span>ลำดับ</span><span>ชื่อ-สกุล</span><span>คะแนน</span><span>สถานะ</span><span>รอบ</span><span>สถานที่เรียกบรรจุ</span><span></span></div>
       <div id="rows"><div class="empty" style="margin:12px">กำลังโหลดรายชื่อ…</div></div>
     </div>
     <datalist id="placeList"></datalist>
+    <datalist id="provList"></datalist>
     <details>
       <summary class="small" style="cursor:pointer;color:var(--accent)">เพิ่มคนที่ถูกเรียกแต่ไม่อยู่ในรายชื่อด้านบน</summary>
       <div class="addbox" style="padding-top:12px">
@@ -340,11 +355,17 @@ button,input,select{font:inherit;color:inherit}
 'use strict';
 
 var STATUS_LABEL = {waiting:'รอเรียก', called:'เรียกบรรจุแล้ว', waived:'สละสิทธิ์/ไม่รายงานตัว', revoked:'ถูกตัดสิทธิ์ (ข้ามลำดับ)'};
+var ZONE3_PROVINCES = ['กาญจนบุรี','นครปฐม','ประจวบคีรีขันธ์','เพชรบุรี','ราชบุรี','สมุทรสงคราม','สมุทรสาคร','สุพรรณบุรี'];
+var HOME_PROVINCES = ZONE3_PROVINCES.concat(['กรุงเทพมหานคร','นนทบุรี','ปทุมธานี','สมุทรปราการ','พระนครศรีอยุธยา','อ่างทอง','สิงห์บุรี','ชัยนาท','ลพบุรี','สระบุรี']);
+var LS_EDITS = 'crz3ct.localEdits.v1';
+var LS_ROUNDS = 'crz3ct.localRounds.v1';
 var DEFAULTS = {listDate:'2026-04-04', expiry:'2028-04-03', rpy:null, perRound:null};
 var state = {
   db:null, people:new Map(), rounds:new Map(), settings:Object.assign({}, DEFAULTS), settingsExists:false,
   loaded:{people:false, rounds:false}, readOnly:false, filter:'all', q:'', group:'place',
-  pending:0, myRank:null, canEdit:true, isOwner:false, uid:null, my:{}, reports:new Map()
+  pending:0, myRank:null, canEdit:true, isOwner:false, uid:null, my:{}, reports:new Map(),
+  api:'', baseData:null, baseWaiting:new Set(), serverPeople:new Map(), serverRounds:new Map(),
+  localEdits:{}, localRounds:{}, minEditRound:6, baseLabel:''
 };
 
 function $(s,r){return (r||document).querySelector(s);}
@@ -364,7 +385,25 @@ function fmt(n,d){ if(n==null||isNaN(n)) return '–'; return Number(n).toLocale
 function parseDate(s){ if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null; var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
 function fmtDate(d){ return d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}); }
 function fmtMY(d){ return d.toLocaleDateString('th-TH',{month:'short',year:'numeric'}); }
-function safeLS(op,k,v){ try{ return op==='get'?localStorage.getItem(k):localStorage.setItem(k,v); }catch(e){ return null; } }
+function safeLS(op,k,v){ try{ if(op==='get') return localStorage.getItem(k); if(op==='remove'){ localStorage.removeItem(k); return null; } localStorage.setItem(k,v); return null; }catch(e){ return null; } }
+function isEditablePerson(id){ return state.baseWaiting.has(id); }
+function normalizeScore(raw){ if(raw===''||raw==null) return null; var n=Number(raw); return (isFinite(n)&&n>=0&&n<=100)?Math.round(n*100)/100:null; }
+function computeTotal(b,c){ return (b!=null&&c!=null)?Math.round((b+c)*100)/100:null; }
+function buildProvinceSelect(ariaLabel){
+  var sel=h('select',{'aria-label':ariaLabel});
+  sel.appendChild(h('option',{value:'',text:'– ไม่ระบุจังหวัด –'}));
+  ZONE3_PROVINCES.forEach(function(pv){ sel.appendChild(h('option',{value:pv,text:pv})); });
+  return sel;
+}
+function syncProvinceSelect(sel,val){
+  var v=(val==null?'':String(val)).trim();
+  var legacy=sel.querySelector('option[data-legacy="1"]');
+  if(v && ZONE3_PROVINCES.indexOf(v)<0){
+    if(!legacy){ legacy=h('option',{'data-legacy':'1'}); sel.appendChild(legacy); }
+    legacy.value=v; legacy.textContent=v+' (ค่าเดิม)';
+  } else if(legacy){ legacy.remove(); }
+  sel.value=v;
+}
 
 /* ---------- derived data ---------- */
 function all(){ return Array.from(state.people.entries()).map(function(e){ return Object.assign({},e[1],{_id:e[0]}); }); }
@@ -531,18 +570,19 @@ function renderRoundTable(st){
   var t=$('#rtable');
   if(!t.firstChild){ t.innerHTML='<thead><tr><th>รอบ</th><th>วันที่เรียก</th><th>คน</th></tr></thead><tbody id="rbody"></tbody>'; }
   var body=$('#rbody'); var n=Math.max(st.maxRound,state.rounds.size?Math.max.apply(null,Array.from(state.rounds.keys()).map(Number)):0);
+  Object.keys(roundRowEls).forEach(function(k){ if(+k>n){ roundRowEls[k].remove(); delete roundRowEls[k]; } });
   for(var i=1;i<=n;i++){
     var tr=roundRowEls[i];
     if(!tr){
       tr=h('tr',null,[h('td',{text:'รอบ '+i}),h('td'),h('td',{class:'num'})]);
       var inp=h('input',{type:'date','aria-label':'วันที่เรียกรอบ '+i});
-      (function(num,input){ input.addEventListener('change',function(){ save('rounds',String(num),{n:num,date:input.value},{now:true}); }); })(i,inp);
+      (function(num,input){ input.addEventListener('change',function(){ saveLocalRound(num,{n:num,date:input.value}); }); })(i,inp);
       tr.children[1].appendChild(inp); tr._inp=inp; roundRowEls[i]=tr; body.appendChild(tr);
     }
     var rd=state.rounds.get(String(i)); var c=st.counts[i-1]||{total:0};
     tr.children[2].textContent=c.total;
     var dv=(rd&&rd.date)||''; if(document.activeElement!==tr._inp && tr._inp.value!==dv) tr._inp.value=dv;
-    tr._inp.disabled=state.readOnly;
+    tr._inp.disabled=(i<state.minEditRound);
   }
 }
 function typeOf(pl){ var m=/^(อบจ\.|ทน\.|ทม\.|ทต\.|อบต\.)/.exec(pl); return m?m[1]:'อื่น ๆ'; }
@@ -573,9 +613,145 @@ function renderDemand(st){
     if(any) who++;
   });
   var rows=Object.keys(tally).map(function(k){return [k,tally[k]];}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0],'th');}).slice(0,10);
-  if(!rows.length){ box.innerHTML='<div class="empty">ยังไม่มีใครกรอกเป้าหมาย กด “แก้ไข” ที่แถวของตัวเองในรายชื่อ แล้วใส่หน่วยงานหรือจังหวัดที่อยากไป กราฟนี้จะรวมให้ทุกคนเห็น</div>'; return; }
+  if(!rows.length){ box.innerHTML='<div class="empty">ยังไม่มีใครกรอกจังหวัดเป้าหมาย กด “แก้ไข” หรือ “แจ้งอัปเดต” ที่แถวของผู้ที่ยังรอเรียก แล้วเลือกจังหวัดเป้าหมาย 1–3 กราฟนี้จะรวมให้ทุกคนเห็น</div>'; return; }
   var max=rows[0][1];
   box.innerHTML='<p class="hint" style="margin-bottom:10px">มีผู้กรอกเป้าหมายแล้ว '+who+' จาก '+st.wait.length+' คนที่ยังรอ</p><div class="bars">'+rows.map(function(r){ return '<div class="bar" data-tip="'+esc(r[0]+': '+r[1]+' คนเลือก')+'"><span class="lab">'+esc(r[0])+'</span><span class="track"><span class="fill" style="width:'+(r[1]/max*100)+'%"></span></span><span class="v num">'+r[1]+'</span></div>'; }).join('')+'</div>';
+}
+
+/* ---------- local persistence & export ---------- */
+function sanitizeRound(r){
+  if(r===''||r==null) return null;
+  var n=Math.floor(Number(r));
+  return (isFinite(n)&&n>=state.minEditRound&&n<=30)?n:null;
+}
+function mergePerson(base,ed){
+  var out=Object.assign({},base||{});
+  if(!ed) return out;
+  Object.keys(ed).forEach(function(k){ out[k]=ed[k]; });
+  if(out.b!==undefined||out.c!==undefined){
+    var tot=computeTotal(out.b,out.c);
+    if(tot!=null || ed.b!==undefined || ed.c!==undefined) out.total=tot;
+  }
+  return out;
+}
+function persistLocal(){
+  if(Object.keys(state.localEdits).length) safeLS('set',LS_EDITS,JSON.stringify(state.localEdits));
+  else safeLS('remove',LS_EDITS);
+  if(Object.keys(state.localRounds).length) safeLS('set',LS_ROUNDS,JSON.stringify(state.localRounds));
+  else safeLS('remove',LS_ROUNDS);
+}
+function saveLocalPerson(id,patch){
+  if(!isEditablePerson(id)) return;
+  var cur=Object.assign({},state.localEdits[id]||{});
+  var mergedPrev=state.people.get(id)||state.serverPeople.get(id)||{};
+  Object.keys(patch).forEach(function(k){
+    if(k==='round') cur.round=sanitizeRound(patch.round);
+    else if(k==='a'||k==='b'||k==='c') cur[k]=normalizeScore(patch[k]);
+    else cur[k]=patch[k];
+  });
+  var b=(cur.b!==undefined)?cur.b:mergedPrev.b;
+  var c=(cur.c!==undefined)?cur.c:mergedPrev.c;
+  if(patch.a!==undefined||patch.b!==undefined||patch.c!==undefined) cur.total=computeTotal(b,c);
+  cur.updatedAt=new Date().toISOString();
+  state.localEdits[id]=cur;
+  var next=mergePerson(state.serverPeople.get(id),cur);
+  state.people.set(id,next);
+  if(next.round && next.round>=state.minEditRound && !state.rounds.has(String(next.round))){
+    var rd={n:next.round,date:'',note:'',updatedAt:cur.updatedAt};
+    state.localRounds[String(next.round)]=rd;
+    state.rounds.set(String(next.round),rd);
+  }
+  persistLocal();
+  patchRow(id);
+  updateLocalBar();
+  setSync('ok','บันทึกในเครื่องแล้ว');
+  scheduleRender();
+}
+function resetLocalPerson(id){
+  if(!state.localEdits[id]) return;
+  delete state.localEdits[id];
+  var base=state.serverPeople.get(id);
+  if(base) state.people.set(id,Object.assign({},base));
+  persistLocal();
+  patchRow(id);
+  updateLocalBar();
+  setSync('ok',Object.keys(state.localEdits).length?'บันทึกในเครื่องแล้ว':(state.baseLabel||'ซิงก์แล้ว'));
+  scheduleRender();
+}
+function saveLocalRound(num,patch){
+  num=Math.floor(Number(num));
+  if(!isFinite(num)||num<state.minEditRound||num>30) return;
+  var key=String(num);
+  var cur=Object.assign({n:num,date:'',note:''},state.rounds.get(key)||{},patch,{n:num,updatedAt:new Date().toISOString()});
+  state.localRounds[key]=cur;
+  state.rounds.set(key,cur);
+  persistLocal();
+  updateLocalBar();
+  setSync('ok','บันทึกในเครื่องแล้ว');
+  scheduleRender();
+}
+function renderBanner(){
+  var b=$('#banner');
+  if(!b||!state.baseLabel) return;
+  var localCnt=Object.keys(state.localEdits).length;
+  var applied=state.approvedCount||0;
+  b.hidden=false; b.className='banner';
+  b.textContent='ข้อมูลตั้งต้น '+state.baseLabel+' · ผู้ที่ยังรอเรียกบรรจุ (รอบ '+state.minEditRound+' เป็นต้นไป) แก้ไขข้อมูลได้ทันทีในหน้านี้'+(state.api?' และส่งเข้า Google Sheet ให้เจ้าของอนุมัติได้':' (บันทึกในเครื่องพร้อมส่งออก data.json หรือเชื่อม Google Sheet ได้ตาม SETUP.md)')+(applied?(' · มี '+applied+' รายการที่อนุมัติจาก Google Sheet แล้ว'):'')+(localCnt?(' · มี '+localCnt+' รายการที่แก้ไขไว้ในเครื่องนี้'):'');
+}
+function updateLocalBar(){
+  var info=$('#localInfo'), clr=$('#clearLocalBtn');
+  if(!info) return;
+  var pc=Object.keys(state.localEdits).length;
+  var rc=Object.keys(state.localRounds).length;
+  var has=pc>0||rc>0;
+  if(clr) clr.hidden=!has;
+  if(has){
+    var parts=[];
+    if(pc) parts.push('รายชื่อ '+pc+' คน');
+    if(rc) parts.push('รอบเรียก '+rc+' รอบ');
+    info.innerHTML='<b>แก้ไขในเครื่องแล้ว '+esc(parts.join(' · '))+'</b> (เก็บในเบราว์เซอร์นี้ กด “ส่งออก data.json” เพื่อนำไปอัปเดตขึ้นเว็บ)';
+  } else {
+    info.textContent=state.api
+      ? 'เชื่อมต่อ Google Sheet แล้ว · แก้ไขผู้ที่ยังรอเรียก (รอบ '+state.minEditRound+'+) ในเครื่องได้ทันที หรือกด “แจ้งอัปเดต” เพื่อส่งให้เจ้าของอนุมัติ'
+      : 'แก้ไขข้อมูลผู้ที่ยังรอเรียก (รอบ '+state.minEditRound+' เป็นต้นไป) ได้ทันที ระบบจะบันทึกในเบราว์เซอร์นี้ พร้อมส่งออกเป็น data.json';
+  }
+  renderBanner();
+}
+function exportDataJson(){
+  if(!state.baseData) return;
+  var people=state.baseData.people.map(function(item){
+    var cur=state.people.get(item.id)||item.data;
+    return {id:item.id,data:Object.assign({},cur)};
+  });
+  var rounds=Array.from(state.rounds.entries())
+    .sort(function(a,b){ return Number(a[0])-Number(b[0]); })
+    .map(function(e){ return {id:String(e[0]),data:Object.assign({},e[1])}; });
+  var payload={
+    exportedAt:new Date().toISOString(),
+    people:people,
+    rounds:rounds,
+    settings:Object.assign({},DEFAULTS,state.settings)
+  };
+  var blob=new Blob([JSON.stringify(payload,null,1)+'\n'],{type:'application/json;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url; a.download='data.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); },1500);
+  setSync('ok','ส่งออก data.json แล้ว');
+}
+function clearAllLocalEdits(){
+  if(!Object.keys(state.localEdits).length && !Object.keys(state.localRounds).length) return;
+  if(!window.confirm('ล้างข้อมูลที่แก้ไขไว้ในเครื่องนี้ทั้งหมด และกลับไปใช้ข้อมูลต้นฉบับ?')) return;
+  state.localEdits={}; state.localRounds={};
+  persistLocal();
+  state.serverPeople.forEach(function(d,id){ state.people.set(id,Object.assign({},d)); });
+  state.rounds.clear();
+  state.serverRounds.forEach(function(d,id){ state.rounds.set(id,Object.assign({},d)); });
+  rowEls.forEach(function(o,id){ patchRow(id); });
+  updateLocalBar();
+  setSync('ok',state.baseLabel||'ซิงก์แล้ว');
+  scheduleRender();
 }
 
 /* ---------- roster ---------- */
@@ -585,72 +761,207 @@ function buildRow(id){
   var row=h('div',{class:'row',role:'listitem','data-id':id});
   var cRank=h('div',{class:'c-rank'});
   var nameB=h('b'), meta=h('small'), flag=h('span',{class:'vflag',text:'ตรวจ'}); flag.hidden=true;
+  var loc=h('span',{class:'locbadge',text:'แก้ในเครื่อง'}); loc.hidden=true;
   var pend=h('span',{class:'pend',text:'ส่งแจ้งแล้ว รออนุมัติ'}); pend.hidden=true;
-  var cName=h('div',{class:'c-name'},[h('span',null,[nameB,flag,pend]),meta]);
+  var cName=h('div',{class:'c-name'},[h('span',null,[nameB,flag,loc,pend]),meta]);
   var cScore=h('div',{class:'c-score num small muted'});
   var sel=h('select',{'aria-label':'สถานะ'}); ['waiting','called','waived','revoked'].forEach(function(k){ sel.appendChild(h('option',{value:k,text:STATUS_LABEL[k]})); });
   var rsel=h('select',{'aria-label':'รอบ'});
   var place=h('input',{type:'text',list:'placeList',placeholder:'หน่วยงาน เช่น อบจ.นครปฐม','aria-label':'สถานที่เรียกบรรจุ'});
-  var more=h('button',{class:'btn',type:'button','aria-expanded':'false',text:'แก้ไข'});
+  var more=h('button',{class:'btn sm',type:'button','aria-expanded':'false',text:'แก้ไข'});
   var rbtn=h('button',{class:'btn primary sm',type:'button','aria-expanded':'false',text:'แจ้งอัปเดต'}); rbtn.hidden=true;
   var cStatus=h('div',{class:'c-status'},[sel]), cRound=h('div',{class:'c-round'},[rsel]), cPlace=h('div',{class:'c-place'},[place]), cMore=h('div',{class:'c-more cmore-wrap'},[rbtn,more]);
   row.appendChild(cRank); row.appendChild(cName); row.appendChild(cScore); row.appendChild(cStatus); row.appendChild(cRound); row.appendChild(cPlace); row.appendChild(cMore);
-  var o={row:row,cRank:cRank,nameB:nameB,meta:meta,flag:flag,cScore:cScore,sel:sel,rsel:rsel,place:place,more:more,rbtn:rbtn,pend:pend,rep:null,repF:null,det:null,detInputs:null};
+  var o={row:row,cRank:cRank,nameB:nameB,meta:meta,flag:flag,loc:loc,cScore:cScore,sel:sel,rsel:rsel,place:place,more:more,rbtn:rbtn,pend:pend,rep:null,repF:null,det:null,detInputs:null,detReset:null,detSend:null,detMsg:null,detActs:null};
   sel.addEventListener('change',function(){
+    if(!isEditablePerson(id)) return;
     var patch={status:sel.value};
     var p=state.people.get(id)||{};
-    if(sel.value==='called'||sel.value==='waived'){ if(!p.round){ var lr=currentRound(); if(lr){ patch.round=lr; } } }
-    save('people',id,patch,{now:true});
+    if(sel.value==='called'||sel.value==='waived'){
+      if(!p.round || p.round<state.minEditRound){ patch.round=Math.max(currentRound(),state.minEditRound); }
+    } else {
+      patch.round=null; patch.place=''; patch.placeProv='';
+    }
+    saveLocalPerson(id,patch);
   });
-  rsel.addEventListener('change',function(){ save('people',id,{round:rsel.value?+rsel.value:null},{now:true}); });
-  place.addEventListener('input',function(){ save('people',id,{place:place.value.trim()}); });
-  place.addEventListener('change',function(){ var p=state.people.get(id)||{}; var pv=guessProv(place.value.trim()); var patch={place:place.value.trim()}; if(pv&&!p.placeProv) patch.placeProv=pv; save('people',id,patch,{now:true}); });
+  rsel.addEventListener('change',function(){
+    if(!isEditablePerson(id)) return;
+    var rd=rsel.value?+rsel.value:null;
+    var p=state.people.get(id)||{};
+    var patch={round:rd};
+    if(rd && p.status==='waiting') patch.status='called';
+    saveLocalPerson(id,patch);
+  });
+  place.addEventListener('input',function(){
+    if(!isEditablePerson(id)) return;
+    saveLocalPerson(id,{place:place.value.trim()});
+  });
+  place.addEventListener('change',function(){
+    if(!isEditablePerson(id)) return;
+    var pl=place.value.trim(), p=state.people.get(id)||{};
+    var pv=guessProv(pl), patch={place:pl};
+    if(pv&&!p.placeProv) patch.placeProv=pv;
+    if(pl&&p.status==='waiting'){ patch.status='called'; if(!p.round||p.round<state.minEditRound) patch.round=Math.max(currentRound(),state.minEditRound); }
+    saveLocalPerson(id,patch);
+  });
   more.addEventListener('click',function(){ toggleDetail(id); });
   rbtn.addEventListener('click',function(){ toggleReport(id); });
   rowEls.set(id,o);
   return o;
 }
-function fillRoundSel(sel){
-  var st=state._st||stats(); var n=Math.max(st.maxRound,1)+1; var keep=sel.value;
-  sel.innerHTML=''; sel.appendChild(h('option',{value:'',text:'เลือกรอบ'}));
-  for(var i=1;i<=n;i++) sel.appendChild(h('option',{value:String(i),text:'รอบ '+i+(i===n?' (รอบใหม่)':'')}));
-  sel.value=keep;
+function fillRoundSel(sel,curVal){
+  var st=state._st||stats();
+  var start=state.minEditRound;
+  var end=Math.max(st.maxRound+1,start);
+  var keep=(curVal!=null&&curVal!=='')?String(curVal):sel.value;
+  sel.innerHTML='';
+  sel.appendChild(h('option',{value:'',text:'เลือกรอบ (รอบ '+start+'+)'}));
+  for(var i=start;i<=Math.max(end,Number(keep)||0);i++){
+    sel.appendChild(h('option',{value:String(i),text:'รอบ '+i+(i===end?' (รอบใหม่)':'')}));
+  }
+  sel.value=(Number(keep)>=start)?keep:'';
+}
+function syncReportFields(F){
+  var st=F.status.value;
+  var needRound=(st==='called'||st==='waived');
+  var needPlace=(st==='called');
+  F.round.disabled=!needRound;
+  F.place.disabled=!needPlace;
+  F.placeProv.disabled=!needPlace;
+  if(!needRound) F.round.value='';
+  if(!needPlace){ F.place.value=''; syncProvinceSelect(F.placeProv,''); }
+}
+function populateReport(id,F){
+  var p=state.people.get(id)||{};
+  F.status.value=p.status||'waiting';
+  fillRoundSel(F.round,p.round>=state.minEditRound?p.round:'');
+  F.place.value=p.place||'';
+  syncProvinceSelect(F.placeProv,p.placeProv||'');
+  syncProvinceSelect(F.wish1,p.wish1||'');
+  syncProvinceSelect(F.wish2,p.wish2||'');
+  syncProvinceSelect(F.wish3,p.wish3||'');
+  F.province.value=p.province||'';
+  F.a.value=(p.a==null?'':p.a);
+  F.b.value=(p.b==null?'':p.b);
+  F.c.value=(p.c==null?'':p.c);
+  F.note.value=p.note||'';
+  syncReportFields(F);
+  if(F.msg) F.msg.textContent='';
 }
 function toggleReport(id){
-  var o=rowEls.get(id); if(!o.rep) buildReport(id,o);
-  var open=o.rep.hidden; o.rep.hidden=!open; o.rbtn.setAttribute('aria-expanded',String(open)); o.rbtn.textContent=open?'ปิด':'แจ้งอัปเดต';
-  if(open) fillRoundSel(o.repF.round);
+  var o=rowEls.get(id); if(!o||!isEditablePerson(id)) return;
+  if(!o.rep) buildReport(id,o);
+  var open=o.rep.hidden;
+  if(open && o.det && !o.det.hidden){ o.det.hidden=true; o.more.setAttribute('aria-expanded','false'); o.more.textContent='แก้ไข'; }
+  o.rep.hidden=!open; o.rbtn.setAttribute('aria-expanded',String(open)); o.rbtn.textContent=open?'ปิด':'แจ้งอัปเดต';
+  if(open) populateReport(id,o.repF);
 }
 function buildReport(id,o){
   var rep=h('div',{class:'rep'}), F={};
   function lab(text,ctrl,cls){ rep.appendChild(h('label',{class:cls||''},[text,ctrl])); return ctrl; }
-  F.status=lab('สถานะที่พบ',h('select',{'aria-label':'สถานะที่พบ'}));
-  [['called','เรียกบรรจุแล้ว'],['waived','สละสิทธิ์/ไม่รายงานตัว'],['revoked','ถูกตัดสิทธิ์ (ข้ามลำดับ)']].forEach(function(x){ F.status.appendChild(h('option',{value:x[0],text:x[1]})); });
-  F.round=lab('รอบที่เรียก',h('select',{'aria-label':'รอบที่เรียก'}));
+  F.status=lab('สถานะ (รอบ '+state.minEditRound+' เป็นต้นไป)',h('select',{'aria-label':'สถานะ'}));
+  [
+    ['waiting','ยังรอเรียก (เพิ่มจังหวัดเป้าหมาย/คะแนน/หมายเหตุ)'],
+    ['called','เรียกบรรจุแล้ว (รอบ '+state.minEditRound+'+)'],
+    ['waived','สละสิทธิ์/ไม่รายงานตัว (รอบ '+state.minEditRound+'+)'],
+    ['revoked','ถูกตัดสิทธิ์ (ข้ามลำดับ)']
+  ].forEach(function(x){ F.status.appendChild(h('option',{value:x[0],text:x[1]})); });
+  F.round=lab('รอบที่เรียก (รอบ '+state.minEditRound+'+)',h('select',{'aria-label':'รอบที่เรียก'}));
   F.place=lab('สถานที่เรียกบรรจุ',h('input',{type:'text',list:'placeList',maxlength:'80',placeholder:'เช่น อบจ.นครปฐม','aria-label':'สถานที่เรียกบรรจุ'}));
-  F.note=lab('ที่มา/หมายเหตุ (ไม่บังคับ)',h('input',{type:'text',maxlength:'200',placeholder:'เช่น ประกาศของหน่วยงานวันที่…','aria-label':'ที่มาหรือหมายเหตุ'}),'wide');
-  var acts=h('div',{class:'acts'}); F.send=h('button',{class:'btn primary',type:'button',text:'ส่งให้ตรวจ'}); F.msg=h('span',{class:'hint',role:'status'});
-  acts.appendChild(F.send); acts.appendChild(F.msg); rep.appendChild(acts);
+  F.placeProv=lab('จังหวัดของหน่วยงาน',buildProvinceSelect('จังหวัดของหน่วยงาน'));
+  F.wish1=lab('เป้าหมายที่ 1 (จังหวัด)',buildProvinceSelect('เป้าหมายที่ 1'));
+  F.wish2=lab('เป้าหมายที่ 2 (จังหวัด)',buildProvinceSelect('เป้าหมายที่ 2'));
+  F.wish3=lab('เป้าหมายที่ 3 (จังหวัด)',buildProvinceSelect('เป้าหมายที่ 3'));
+  F.province=lab('จังหวัดที่อยู่อาศัย',h('input',{type:'text',list:'provList',maxlength:'40',placeholder:'เช่น นครปฐม','aria-label':'จังหวัดที่อยู่อาศัย'}));
+  F.a=lab('คะแนนภาค ก',h('input',{type:'number',step:'any',min:'0',max:'100',placeholder:'0–100','aria-label':'คะแนนภาค ก'}));
+  F.b=lab('คะแนนภาค ข',h('input',{type:'number',step:'any',min:'0',max:'100',placeholder:'0–100','aria-label':'คะแนนภาค ข'}));
+  F.c=lab('คะแนนภาค ค',h('input',{type:'number',step:'any',min:'0',max:'100',placeholder:'0–100','aria-label':'คะแนนภาค ค'}));
+  F.note=lab('ที่มา/หมายเหตุ (ไม่บังคับ)',h('input',{type:'text',maxlength:'200',placeholder:'เช่น ประกาศของหน่วยงานวันที่… หรือข้อมูลเพิ่มเติม','aria-label':'ที่มาหรือหมายเหตุ'}),'wide');
+  F.status.addEventListener('change',function(){
+    syncReportFields(F);
+    if((F.status.value==='called'||F.status.value==='waived') && !F.round.value){
+      F.round.value=String(Math.max(currentRound(),state.minEditRound));
+    }
+  });
+  F.place.addEventListener('change',function(){
+    var pv=guessProv(F.place.value.trim());
+    if(pv&&!F.placeProv.value) syncProvinceSelect(F.placeProv,pv);
+  });
+  var acts=h('div',{class:'acts'});
+  F.saveLocal=h('button',{class:state.api?'btn sm':'btn primary sm',type:'button',text:'บันทึกในเครื่องนี้'});
+  F.send=h('button',{class:'btn primary sm',type:'button',text:'ส่งเข้า Google Sheet (รออนุมัติ)'});
+  F.send.hidden=!state.api;
+  F.msg=h('span',{class:'hint',role:'status'});
+  if(state.api){ acts.appendChild(F.send); acts.appendChild(F.saveLocal); }
+  else { acts.appendChild(F.saveLocal); }
+  acts.appendChild(F.msg);
+  rep.appendChild(acts);
+  F.saveLocal.addEventListener('click',function(){ applyReportLocally(id,F); });
   F.send.addEventListener('click',function(){ submitReport(id,F); });
   o.row.appendChild(rep); o.rep=rep; o.repF=F; rep.hidden=true;
 }
-function submitReport(id,F){
-  var p=state.people.get(id), msg=F.msg;
-  if(!state.api){ msg.textContent='ยังไม่ได้ตั้งค่าที่รับข้อมูล'; return; }
-  if(!p||p.status!=='waiting'||!p.onList){ msg.textContent='คนนี้ไม่ได้อยู่ในสถานะรอเรียกแล้ว จึงแจ้งอัปเดตไม่ได้'; return; }
-  var st=F.status.value, rd=F.round.value?+F.round.value:null, pl=F.place.value.trim();
-  if(st==='called'&&(!rd||!pl)){ msg.textContent='กรุณาเลือกรอบและกรอกสถานที่เรียกบรรจุ'; return; }
-  var body={rank:p.rank,name:p.name,status:st,round:rd,place:st==='called'?pl:'',note:F.note.value.trim().slice(0,200),website:''};
-  F.send.disabled=true; msg.textContent='กำลังส่ง…';
+function readReportForm(F){
+  var st=F.status.value;
+  var rd=(st==='called'||st==='waived')?(F.round.value?+F.round.value:null):null;
+  var pl=st==='called'?F.place.value.trim().slice(0,80):'';
+  var pp=st==='called'?(F.placeProv.value||guessProv(pl)):'' ;
+  return {
+    status:st, round:rd, place:pl, placeProv:pp,
+    province:F.province.value.trim().slice(0,40),
+    wish1:F.wish1.value, wish2:F.wish2.value, wish3:F.wish3.value,
+    a:normalizeScore(F.a.value), b:normalizeScore(F.b.value), c:normalizeScore(F.c.value),
+    note:F.note.value.trim().slice(0,200)
+  };
+}
+function validatePayload(data){
+  if(data.status==='called'){
+    if(!data.round||data.round<state.minEditRound||!data.place) return 'กรุณาเลือกรอบ (รอบ '+state.minEditRound+' ขึ้นไป) และกรอกสถานที่เรียกบรรจุ';
+  }
+  if(data.status==='waived' && data.round!=null && data.round<state.minEditRound){
+    return 'รอบที่เรียกต้องเป็นรอบ '+state.minEditRound+' ขึ้นไป';
+  }
+  if(data.status==='waiting'){
+    var any=!!(data.wish1||data.wish2||data.wish3||data.province||data.a!=null||data.b!=null||data.c!=null||data.note);
+    if(!any) return 'กรุณากรอกข้อมูลอย่างน้อย 1 ช่อง (เช่น จังหวัดเป้าหมาย คะแนน หรือหมายเหตุ)';
+  }
+  return '';
+}
+function applyReportLocally(id,F){
+  var msg=F.msg;
+  if(!isEditablePerson(id)){ msg.textContent='รายชื่อนี้เรียกบรรจุไปแล้วในรอบ 1–5 จึงแก้ไขไม่ได้'; return; }
+  var data=readReportForm(F);
+  var err=validatePayload(data);
+  if(err){ msg.textContent=err; return; }
+  saveLocalPerson(id,data);
+  msg.textContent='บันทึกในเครื่องเรียบร้อยแล้ว กราฟและตารางอัปเดตทันที (กด “ส่งออก data.json” เพื่อบันทึกไฟล์ถาวร)';
+}
+function postSuggestion(id,data,btn,msg){
+  var p=state.people.get(id);
+  if(!state.api){ msg.textContent='ยังไม่ได้ตั้งค่า Google Apps Script URL ใน config.js'; return; }
+  if(!p||!isEditablePerson(id)){ msg.textContent='รายชื่อนี้ไม่ได้อยู่ในกลุ่มรอเรียก (รอบ '+state.minEditRound+'+)'; return; }
+  var err=validatePayload(data);
+  if(err){ msg.textContent=err; return; }
+  var body=Object.assign({rank:p.rank,name:p.name,website:''},data);
+  if(btn) btn.disabled=true;
+  msg.textContent='กำลังส่งเข้า Google Sheet…';
   fetch(state.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
     .then(function(r){ return r.json(); })
     .then(function(j){
       if(!j||!j.ok) throw new Error(j&&j.error||'fail');
       state.my[id]=true; safeLS('set','crz3ct.sent',JSON.stringify(state.my)); patchRow(id);
-      msg.textContent='ส่งแล้ว ข้อมูลจะขึ้นในหน้านี้หลังเจ้าของหน้าอนุมัติ';
+      msg.textContent='ส่งเข้า Google Sheet แล้ว ข้อมูลจะแสดงสำหรับทุกคนหลังเจ้าของหน้าอนุมัติ';
     })
-    .catch(function(e){ msg.textContent=(e&&e.message==='rate_limited')?'ส่งถี่เกินไป รอสักครู่แล้วลองใหม่':'ส่งไม่สำเร็จ ลองอีกครั้ง'; })
-    .then(function(){ F.send.disabled=false; });
+    .catch(function(e){
+      var m=e&&e.message;
+      if(m==='rate_limited') msg.textContent='ส่งถี่เกินไป รอสักครู่แล้วลองใหม่';
+      else if(m==='bad_round') msg.textContent='รอบที่เรียกต้องเป็นรอบ '+state.minEditRound+' ขึ้นไป';
+      else if(m==='missing_fields') msg.textContent='กรุณากรอกข้อมูลให้ครบตามสถานะที่เลือก';
+      else msg.textContent='ส่งไม่สำเร็จ ตรวจสอบการตั้งค่า Apps Script หรือลองอีกครั้ง';
+    })
+    .then(function(){ if(btn) btn.disabled=false; });
+}
+function submitReport(id,F){
+  postSuggestion(id,readReportForm(F),F.send,F.msg);
 }
 function renderReview(){
   var box=$('#reviewPanel'); if(!state.isOwner){ box.hidden=true; return; }
@@ -692,75 +1003,146 @@ function onMyReport(snap){
   state.my=(snap.exists&&snap.data()&&snap.data().updates)||{};
   rowEls.forEach(function(o,id){ patchRow(id); });
 }
-function currentRound(){ var st=stats(); return st.maxRound||1; }
-function guessProv(pl){ var best=''; state.people.forEach(function(p){ if(p.place===pl&&p.placeProv) best=p.placeProv; }); return best; }
+function currentRound(){ var st=stats(); return Math.max(st.maxRound||1,state.minEditRound); }
+function guessProv(pl){
+  if(!pl) return '';
+  var best=''; state.people.forEach(function(p){ if(p.place===pl&&p.placeProv) best=p.placeProv; });
+  if(best) return best;
+  for(var i=0;i<ZONE3_PROVINCES.length;i++){ if(pl.indexOf(ZONE3_PROVINCES[i])>=0) return ZONE3_PROVINCES[i]; }
+  return '';
+}
 function toggleDetail(id){
   var o=rowEls.get(id); if(!o.det){ buildDetail(id,o); }
-  var open=o.det.hidden; o.det.hidden=!open; o.more.setAttribute('aria-expanded',String(open)); o.more.textContent=open?'ปิด':'แก้ไข';
+  var editable=isEditablePerson(id);
+  var open=o.det.hidden;
+  if(open && o.rep && !o.rep.hidden){ o.rep.hidden=true; o.rbtn.setAttribute('aria-expanded','false'); o.rbtn.textContent='แจ้งอัปเดต'; }
+  o.det.hidden=!open; o.more.setAttribute('aria-expanded',String(open));
+  o.more.textContent=open?'ปิด':(editable?'แก้ไข':'รายละเอียด');
 }
 function buildDetail(id,o){
   var det=h('div',{class:'det'}); var inputs={};
-  function field(key,label,type,cls){
-    var inp=h('input',{type:type||'text','aria-label':label}); if(type==='number') inp.step='any';
+  function textField(key,label,type,cls,listId){
+    var attrs={type:type||'text','aria-label':label};
+    if(type==='number'){ attrs.step='any'; attrs.min='0'; attrs.max='100'; attrs.placeholder='0–100'; }
+    if(listId) attrs.list=listId;
+    var inp=h('input',attrs);
     var lab=h('label',{class:cls||''},[label,inp]); det.appendChild(lab); inputs[key]=inp;
-    inp.addEventListener(type==='number'?'change':'input',function(){
-      var v=inp.value; if(type==='number'){ v=v===''?null:+v; } else v=v.trim?v:v;
+    inp.addEventListener('input',function(){
+      if(!isEditablePerson(id)) return;
+      var v=inp.value;
+      if(type==='number'){ v=normalizeScore(v); } else v=v.trim();
       var patch={}; patch[key]=v;
-      if(key==='a'||key==='b'||key==='c'){ var p=state.people.get(id)||{}; var a=key==='a'?v:p.a,b=key==='b'?v:p.b,c=key==='c'?v:p.c; patch.total=(b!=null&&c!=null)?Math.round((b+c)*100)/100:null; }
-      save('people',id,patch,{now:type==='number'});
+      saveLocalPerson(id,patch);
     });
   }
-  field('province','จังหวัดที่อยู่อาศัย');
-  field('placeProv','จังหวัดของหน่วยงานที่เรียก');
-  field('wish1','เป้าหมายที่ 1');
-  field('wish2','เป้าหมายที่ 2');
-  field('wish3','เป้าหมายที่ 3');
-  field('a','คะแนนภาค ก','number'); field('b','คะแนนภาค ข','number'); field('c','คะแนนภาค ค','number');
-  field('note','หมายเหตุ','text','wide');
-  o.row.appendChild(det); o.det=det; o.detInputs=inputs; det.hidden=true;
+  function provField(key,label){
+    var sel=buildProvinceSelect(label);
+    var lab=h('label',null,[label,sel]); det.appendChild(lab); inputs[key]=sel;
+    sel.addEventListener('change',function(){
+      if(!isEditablePerson(id)) return;
+      var patch={}; patch[key]=sel.value;
+      saveLocalPerson(id,patch);
+    });
+  }
+  provField('wish1','เป้าหมายที่ 1 (จังหวัด)');
+  provField('wish2','เป้าหมายที่ 2 (จังหวัด)');
+  provField('wish3','เป้าหมายที่ 3 (จังหวัด)');
+  textField('province','จังหวัดที่อยู่อาศัย','text','','provList');
+  provField('placeProv','จังหวัดของหน่วยงานที่เรียก');
+  textField('a','คะแนนภาค ก','number');
+  textField('b','คะแนนภาค ข','number');
+  textField('c','คะแนนภาค ค','number');
+  textField('note','หมายเหตุ','text','wide');
+  var acts=h('div',{class:'acts'});
+  var sendBtn=h('button',{class:'btn primary sm',type:'button',text:'ส่งข้อมูลนี้เข้า Google Sheet'});
+  sendBtn.hidden=!state.api;
+  var resetBtn=h('button',{class:'btn sm',type:'button',text:'รีเซ็ตแถวนี้'});
+  resetBtn.hidden=true;
+  var msg=h('span',{class:'hint',role:'status',text:'บันทึกในเครื่องอัตโนมัติ (เฉพาะผู้ที่ยังรอเรียก รอบ '+state.minEditRound+' เป็นต้นไป)'});
+  sendBtn.addEventListener('click',function(){
+    var p=state.people.get(id)||{};
+    var data={
+      status:p.status||'waiting',
+      round:(p.status==='called'||p.status==='waived')?(p.round||null):null,
+      place:p.status==='called'?(p.place||''):'',
+      placeProv:p.status==='called'?(p.placeProv||''):'',
+      province:p.province||'',
+      wish1:p.wish1||'', wish2:p.wish2||'', wish3:p.wish3||'',
+      a:p.a==null?null:p.a, b:p.b==null?null:p.b, c:p.c==null?null:p.c,
+      note:p.note||''
+    };
+    postSuggestion(id,data,sendBtn,msg);
+  });
+  resetBtn.addEventListener('click',function(){ resetLocalPerson(id); msg.textContent='คืนค่าเดิมของแถวนี้แล้ว'; });
+  acts.appendChild(sendBtn); acts.appendChild(resetBtn); acts.appendChild(msg);
+  det.appendChild(acts);
+  o.row.appendChild(det); o.det=det; o.detInputs=inputs; o.detActs=acts; o.detSend=sendBtn; o.detReset=resetBtn; o.detMsg=msg; det.hidden=true;
   patchRow(id);
 }
 function patchRow(id){
   var p=state.people.get(id), o=rowEls.get(id); if(!p||!o) return;
-  var ro=state.readOnly;
+  var editable=isEditablePerson(id);
   o.row.dataset.s=p.status||'waiting'; o.row.dataset.on=p.onList?'1':'0';
   o.cRank.textContent=p.onList?p.rank:'นอก';
   o.nameB.textContent=p.name||'';
   var bits=[]; if(p.examId) bits.push('เลขสอบ '+p.examId); if(p.province) bits.push(p.province); if(!p.onList) bits.push('ไม่อยู่ในบัญชีใหม่');
+  var wishes=[p.wish1,p.wish2,p.wish3].filter(Boolean);
+  if(p.status==='waiting'&&wishes.length) bits.push('เป้าหมาย: '+wishes.join(', '));
   o.meta.textContent=bits.join(' · ');
   o.flag.hidden=!p.verify; o.flag.title=p.note||'ควรตรวจสอบ';
+  o.loc.hidden=!state.localEdits[id];
   o.cScore.textContent=p.total!=null?fmt(p.total,2):(p.b!=null?('ก '+fmt(p.a)+' · ข '+fmt(p.b)):'–');
   o.cScore.title=p.total!=null?'คะแนนรวม ข+ค':'ยังไม่มีคะแนนรวม';
   if(document.activeElement!==o.sel) o.sel.value=p.status||'waiting';
-  if(document.activeElement!==o.rsel) { buildRoundOptions(o.rsel,p.round); }
+  if(document.activeElement!==o.rsel) { buildRoundOptions(o.rsel,p.round,editable?state.minEditRound:1); }
   if(document.activeElement!==o.place && o.place.value!==(p.place||'')) o.place.value=p.place||'';
-  o.sel.disabled=o.rsel.disabled=o.place.disabled=ro;
-  var canReport=!state.canEdit&&!!p.onList&&p.status==='waiting';
-  o.rbtn.hidden=!(canReport&&state.uid);
-  if(!canReport&&o.rep&&!o.rep.hidden){ o.rep.hidden=true; o.rbtn.setAttribute('aria-expanded','false'); o.rbtn.textContent='แจ้งอัปเดต'; }
-  o.pend.hidden=!(canReport&&state.my[id]);
+  o.sel.disabled=o.rsel.disabled=o.place.disabled=!editable;
+  o.rbtn.hidden=!editable;
+  if(!editable&&o.rep&&!o.rep.hidden){ o.rep.hidden=true; o.rbtn.setAttribute('aria-expanded','false'); o.rbtn.textContent='แจ้งอัปเดต'; }
+  o.more.textContent=(o.det&&!o.det.hidden)?'ปิด':(editable?'แก้ไข':'รายละเอียด');
+  o.pend.hidden=!(editable&&state.api&&state.my[id]);
   if(o.detInputs){
-    Object.keys(o.detInputs).forEach(function(k){ var inp=o.detInputs[k]; if(document.activeElement===inp) return; var v=p[k]; inp.value=(v==null?'':v); inp.disabled=ro; });
+    Object.keys(o.detInputs).forEach(function(k){
+      var inp=o.detInputs[k];
+      if(document.activeElement!==inp){
+        var v=p[k];
+        if(inp.tagName==='SELECT') syncProvinceSelect(inp,v);
+        else inp.value=(v==null?'':v);
+      }
+      inp.disabled=!editable;
+    });
+    if(o.detActs) o.detActs.hidden=!editable;
+    if(o.detReset) o.detReset.hidden=!state.localEdits[id];
+    if(o.detSend) o.detSend.hidden=!state.api;
   }
 }
-function buildRoundOptions(sel,val){
-  var st=state._st||stats(); var n=Math.max(st.maxRound,1)+1;
-  var cur=val==null?'':String(val);
-  var sig=n+'|'+cur; if(sel._sig===sig && sel.value===cur) return;
+function buildRoundOptions(sel,val,minR){
+  var st=state._st||stats();
+  var start=minR||1;
+  var n=Math.max(st.maxRound+1,start);
+  var cur=(val==null||val<start)?'':String(val);
+  var sig=start+'|'+n+'|'+cur; if(sel._sig===sig && sel.value===cur) return;
   sel.innerHTML=''; sel.appendChild(h('option',{value:'',text:'–'}));
-  for(var i=1;i<=Math.max(n,val||0);i++) sel.appendChild(h('option',{value:String(i),text:'รอบ '+i}));
+  for(var i=start;i<=Math.max(n,val||0);i++) sel.appendChild(h('option',{value:String(i),text:'รอบ '+i}));
   sel.value=cur; sel._sig=sig;
 }
 function refreshRoundOptions(st){
   state._st=st;
-  rowEls.forEach(function(o,id){ var p=state.people.get(id); if(p&&document.activeElement!==o.rsel) buildRoundOptions(o.rsel,p.round); });
+  rowEls.forEach(function(o,id){
+    var p=state.people.get(id);
+    if(p&&document.activeElement!==o.rsel) buildRoundOptions(o.rsel,p.round,isEditablePerson(id)?state.minEditRound:1);
+  });
   var a=$('#aRound'); if(a&&document.activeElement!==a){ var cur=a.value; a.innerHTML=''; var n=Math.max(st.maxRound,1)+1; for(var i=1;i<=n;i++) a.appendChild(h('option',{value:String(i),text:'รอบ '+i})); a.value=cur||String(Math.max(st.maxRound,1)); }
 }
 function refreshPlaceList(st){
   var set={}; st.ps.forEach(function(p){ if(p.place) set[p.place]=1; });
-  ['อบจ.นครปฐม','อบจ.สมุทรสาคร','อบจ.สุพรรณบุรี','อบจ.กาญจนบุรี','อบจ.ราชบุรี','อบจ.เพชรบุรี','อบจ.ประจวบคีรีขันธ์'].forEach(function(x){ set[x]=1; });
+  ['อบจ.นครปฐม','อบจ.สมุทรสาคร','อบจ.สุพรรณบุรี','อบจ.กาญจนบุรี','อบจ.ราชบุรี','อบจ.เพชรบุรี','อบจ.ประจวบคีรีขันธ์','อบจ.สมุทรสงคราม'].forEach(function(x){ set[x]=1; });
   var keys=Object.keys(set).sort(function(a,b){return a.localeCompare(b,'th');}); var sig=keys.join('|'); var dl=$('#placeList'); if(dl._sig===sig) return; dl._sig=sig;
   dl.innerHTML=keys.map(function(k){return '<option value="'+esc(k)+'">';}).join('');
+}
+function initProvList(){
+  var dl=$('#provList'); if(!dl) return;
+  dl.innerHTML=HOME_PROVINCES.map(function(k){ return '<option value="'+esc(k)+'">'; }).join('');
 }
 function reorderRows(){
   var box=$('#rows'); var list=[]; rowEls.forEach(function(o,id){ var p=state.people.get(id); if(p) list.push([sortKey(p),p.name||'',id]); });
@@ -779,7 +1161,7 @@ function applyFilter(){
     else if(f==='waived') ok=p.status==='waived';
     else if(f==='revoked') ok=p.status==='revoked';
     else if(f==='off') ok=!p.onList;
-    if(ok&&q){ var hay=[p.name,p.examId,p.rank,p.place,p.province,p.placeProv,p.note].join(' ').toLowerCase(); ok=hay.indexOf(q)>=0; }
+    if(ok&&q){ var hay=[p.name,p.examId,p.rank,p.place,p.province,p.placeProv,p.wish1,p.wish2,p.wish3,p.note].join(' ').toLowerCase(); ok=hay.indexOf(q)>=0; }
     o.row.hidden=!ok; if(ok) shown++;
   });
   $('#shown').textContent=total?('แสดง '+shown+' จาก '+total+' แถว'):'';
@@ -789,6 +1171,8 @@ function applyFilter(){
 var queues={};
 function setSync(s,t){ var p=$('#syncPill'); p.dataset.s=s; $('#syncText').textContent=t; }
 function save(col,id,patch,opt){
+  if(col==='people'){ saveLocalPerson(id,patch); return; }
+  if(col==='rounds'){ saveLocalRound(Number(id),patch); return; }
   if(!state.db||state.readOnly) return;
   var key=col+'/'+id, q=queues[key]; if(!q) q=queues[key]={patch:{},timer:null,chain:Promise.resolve()};
   Object.assign(q.patch,patch); clearTimeout(q.timer); state.pending++; setSync('saving','กำลังบันทึก…');
@@ -847,21 +1231,29 @@ function syncSettingsInputs(){
   Object.keys(map).forEach(function(id){ var el=document.getElementById(id); if(el&&document.activeElement!==el) el.value=map[id]; });
 }
 function bindSettings(){
-  function wr(key,id,num){ var el=document.getElementById(id); el.addEventListener('change',function(){ var v=el.value; if(num) v=v===''?null:+v; var patch={}; patch[key]=v; var base=Object.assign({},DEFAULTS,state.settings); Object.assign(base,patch); save('settings','forecast',patch,{now:true}); state.settings=base; scheduleRender(); }); }
+  function wr(key,id,num){ var el=document.getElementById(id); el.addEventListener('change',function(){ var v=el.value; if(num) v=v===''?null:+v; var patch={}; patch[key]=v; var base=Object.assign({},DEFAULTS,state.settings); Object.assign(base,patch); state.settings=base; scheduleRender(); }); }
   wr('listDate','fListDate'); wr('expiry','fExpiry'); wr('rpy','fRpy',true); wr('perRound','fPer',true);
 }
 
 /* ---------- misc UI ---------- */
 function bindUi(){
+  initProvList();
   $('#q').addEventListener('input',function(e){ state.q=e.target.value; applyFilter(); });
   $('#filters').addEventListener('click',function(e){ var b=e.target.closest('button[data-f]'); if(!b) return; state.filter=b.dataset.f; Array.from(this.children).forEach(function(x){ x.setAttribute('aria-pressed',String(x===b)); }); applyFilter(); });
   document.querySelector('.seg[aria-label="จัดกลุ่มสถานที่"]').addEventListener('click',function(e){ var b=e.target.closest('button[data-g]'); if(!b) return; state.group=b.dataset.g; Array.from(this.children).forEach(function(x){ x.setAttribute('aria-pressed',String(x===b)); }); scheduleRender(); });
-  $('#addRound').addEventListener('click',function(){ var st=stats(); var n=Math.max(st.maxRound,state.rounds.size?Math.max.apply(null,Array.from(state.rounds.keys()).map(Number)):0)+1; save('rounds',String(n),{n:n,date:'',note:''},{now:true}); state.rounds.set(String(n),{n:n,date:'',note:''}); scheduleRender(); });
+  $('#addRound').addEventListener('click',function(){
+    var st=stats();
+    var maxExisting=Math.max(st.maxRound,state.rounds.size?Math.max.apply(null,Array.from(state.rounds.keys()).map(Number)):0);
+    var n=Math.max(maxExisting+1,state.minEditRound);
+    saveLocalRound(n,{n:n,date:'',note:''});
+  });
+  $('#exportBtn').addEventListener('click',exportDataJson);
+  $('#clearLocalBtn').addEventListener('click',clearAllLocalEdits);
   $('#aAdd').addEventListener('click',function(){
     var name=$('#aName').value.trim(); if(!name){ $('#aName').focus(); return; }
     var id='x_'+Date.now().toString(36);
     var data={rank:null,examId:'',name:name,onList:false,a:null,b:null,c:null,total:null,province:'',status:'called',round:+$('#aRound').value||null,place:$('#aPlace').value.trim(),placeProv:guessProv($('#aPlace').value.trim()),wish1:'',wish2:'',wish3:'',note:'เพิ่มโดยผู้ใช้',verify:false,updatedAt:new Date().toISOString()};
-    state.db.collection('people').doc(id).set(data).then(function(){ $('#aName').value=''; $('#aPlace').value=''; setSync('ok','บันทึกแล้ว'); },onWriteError);
+    if(state.db) state.db.collection('people').doc(id).set(data).then(function(){ $('#aName').value=''; $('#aPlace').value=''; setSync('ok','บันทึกแล้ว'); },onWriteError);
   });
   var mr=safeLS('get','cs3.myRank'); if(mr){ state.myRank=+mr||null; $('#myRank').value=state.myRank||''; }
   $('#myRank').addEventListener('input',function(e){ var v=parseInt(e.target.value,10); state.myRank=(v>=1&&v<=121)?v:null; safeLS('set','cs3.myRank',state.myRank||''); scheduleRender(); });
@@ -872,13 +1264,13 @@ function bindUi(){
   bindSettings();
 }
 
-/* ---------- boot (static copy: reads data.json, read-only) ---------- */
+/* ---------- boot (static + local edits + optional Apps Script sync) ---------- */
 async function boot(){
   bindUi();
   state.readOnly=true; state.canEdit=false;
   state.api=(window.CRZ3CT_API||'').trim(); state.uid=state.api?'web':null;
   try{ state.my=JSON.parse(safeLS('get','crz3ct.sent')||'{}')||{}; }catch(e){ state.my={}; }
-  ['aAdd','addRound'].forEach(function(id){ var el=document.getElementById(id); if(el){ var d=el.closest('details'); if(d) d.hidden=true; else el.hidden=true; } });
+  var aAdd=document.getElementById('aAdd'); if(aAdd){ var d=aAdd.closest('details'); if(d) d.hidden=true; else aAdd.hidden=true; }
   var res;
   try{ res=await fetch('data.json',{cache:'no-cache'}); if(!res.ok) throw new Error(res.status); res=await res.json(); }
   catch(e){
@@ -887,31 +1279,109 @@ async function boot(){
     $('#rows').innerHTML='<div class="empty" style="margin:12px">ยังไม่มีข้อมูลให้แสดง</div>';
     return;
   }
-  var applied=0;
+  state.baseData=JSON.parse(JSON.stringify(res));
+  var baseMaxRound=0;
+  (res.rounds||[]).forEach(function(r){ var n=Number(r.id||(r.data&&r.data.n)||0); if(n>baseMaxRound) baseMaxRound=n; });
+  (res.people||[]).forEach(function(d){
+    var x=d.data||{};
+    if(x.round&&x.round>baseMaxRound) baseMaxRound=x.round;
+    if(x.onList&&x.status==='waiting') state.baseWaiting.add(d.id);
+  });
+  state.minEditRound=Math.max(6,baseMaxRound+1);
+  var byRankId={};
+  (res.people||[]).forEach(function(d){ if(d.data&&d.data.onList&&d.data.rank) byRankId[d.data.rank]=d; });
+
+  var appliedRanks={};
   if(state.api){
     try{
       var ctl=new AbortController(), tm=setTimeout(function(){ ctl.abort(); },8000);
       var r2=await fetch(state.api+(state.api.indexOf('?')>=0?'&':'?')+'action=approved',{signal:ctl.signal}); clearTimeout(tm);
-      var j2=await r2.json(); var byRank={};
-      ((j2&&j2.updates)||[]).forEach(function(u){ if(u&&['called','waived','revoked'].indexOf(u.status)>=0&&+u.rank>=1&&+u.rank<=121) byRank[+u.rank]=u; });
-      res.people.forEach(function(d){
-        var x=d.data, u=x&&x.onList&&x.status==='waiting'&&byRank[x.rank];
-        if(!u) return;
-        var rd=(+u.round>=1&&+u.round<=30)?Math.floor(+u.round):null, called=u.status==='called';
-        d.data=Object.assign({},x,{status:u.status,round:(called||u.status==='waived')?rd:null,place:called?String(u.place||'').slice(0,80):'',verify:true,
-          note:(x.note?x.note+' | ':'')+'ผู้ใช้แจ้ง เจ้าของอนุมัติแล้ว ยังไม่ได้ยืนยันกับหน่วยงาน'+(u.note?(': '+String(u.note).slice(0,200)):'')});
-        applied++;
+      var j2=await r2.json();
+      ((j2&&j2.updates)||[]).forEach(function(u){
+        if(!u||!(+u.rank>=1&&+u.rank<=121)) return;
+        var entry=byRankId[+u.rank];
+        if(!entry||!state.baseWaiting.has(entry.id)) return;
+        var x=Object.assign({},entry.data);
+        var st=u.status;
+        if(['called','waived','revoked'].indexOf(st)>=0){
+          var rd=sanitizeRound(u.round);
+          var called=st==='called';
+          if(called && (!rd || !String(u.place||'').trim())) return;
+          x.status=st;
+          x.round=(called||st==='waived')?rd:null;
+          x.place=called?String(u.place||'').trim().slice(0,80):'';
+          x.placeProv=called?(String(u.placeProv||'').trim()||guessProv(x.place)):'';
+          x.verify=true;
+        }
+        if(u.province) x.province=String(u.province).trim().slice(0,40);
+        if(u.wish1) x.wish1=String(u.wish1).trim().slice(0,40);
+        if(u.wish2) x.wish2=String(u.wish2).trim().slice(0,40);
+        if(u.wish3) x.wish3=String(u.wish3).trim().slice(0,40);
+        var a=normalizeScore(u.a), b=normalizeScore(u.b), c=normalizeScore(u.c);
+        if(a!=null) x.a=a;
+        if(b!=null) x.b=b;
+        if(c!=null) x.c=c;
+        if(b!=null||c!=null) x.total=computeTotal(x.b,x.c);
+        var uNote=String(u.note||'').trim().slice(0,200);
+        if(uNote){
+          var tag='ผู้ใช้แจ้ง (อนุมัติแล้ว): '+uNote;
+          if((x.note||'').indexOf(uNote)<0) x.note=x.note?(x.note+' | '+tag):tag;
+        } else if(st!=='waiting' && (x.note||'').indexOf('เจ้าของอนุมัติแล้ว')<0){
+          x.note=(x.note?x.note+' | ':'')+'ผู้ใช้แจ้ง เจ้าของอนุมัติแล้ว ยังไม่ได้ยืนยันกับหน่วยงาน';
+        }
+        entry.data=x;
+        appliedRanks[+u.rank]=true;
       });
     }catch(e){ /* ใช้ข้อมูลจาก data.json อย่างเดียว */ }
   }
+  var applied=Object.keys(appliedRanks).length;
+  state.approvedCount=applied;
+
+  (res.people||[]).forEach(function(d){ state.serverPeople.set(d.id,Object.assign({},d.data)); });
+  (res.rounds||[]).forEach(function(r){ state.serverRounds.set(String(r.id),Object.assign({},r.data)); });
+
+  // Merge saved local edits (restricted to waiting people and Round 6+)
+  try{
+    var savedEdits=JSON.parse(safeLS('get',LS_EDITS)||'{}')||{};
+    Object.keys(savedEdits).forEach(function(id){
+      if(!state.baseWaiting.has(id)) return;
+      var ed=savedEdits[id];
+      if(!ed||typeof ed!=='object') return;
+      if(ed.round!=null) ed.round=sanitizeRound(ed.round);
+      state.localEdits[id]=ed;
+    });
+  }catch(e){ state.localEdits={}; }
+  try{
+    var savedRounds=JSON.parse(safeLS('get',LS_ROUNDS)||'{}')||{};
+    Object.keys(savedRounds).forEach(function(k){
+      var num=Math.floor(Number(k));
+      if(isFinite(num)&&num>=state.minEditRound&&num<=30&&savedRounds[k]){
+        state.localRounds[String(num)]=Object.assign({n:num,date:'',note:''},savedRounds[k],{n:num});
+      }
+    });
+  }catch(e){ state.localRounds={}; }
+
+  var mergedRounds=res.rounds.slice();
+  Object.keys(state.localRounds).forEach(function(k){
+    var idx=mergedRounds.findIndex(function(r){ return String(r.id)===k; });
+    if(idx>=0) mergedRounds[idx]={id:k,data:state.localRounds[k]};
+    else mergedRounds.push({id:k,data:state.localRounds[k]});
+  });
+  var mergedPeople=res.people.map(function(d){
+    return state.localEdits[d.id]?{id:d.id,data:mergePerson(d.data,state.localEdits[d.id])}:d;
+  });
+
   function snap(arr){ return {docChanges:function(){ return arr.map(function(d){ return {type:'added',doc:{id:d.id,data:function(){ return d.data; }}}; }); },metadata:{fromCache:false}}; }
   var when=new Date(res.exportedAt);
   var label='ข้อมูล ณ '+when.toLocaleString('th-TH',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-  onRounds(snap(res.rounds));
+  state.baseLabel=label;
+  onRounds(snap(mergedRounds));
   onSettings({exists:true,data:function(){ return res.settings; }});
-  onPeople(snap(res.people));
-  var b2=$('#banner'); b2.hidden=false; b2.className='banner'; b2.textContent='ข้อมูลหลักเป็นสำเนาอ่านอย่างเดียว '+label+(state.api?' กด “แจ้งอัปเดต” ที่แถวของคนที่ยังรอเรียกเพื่อเสนอข้อมูลใหม่ เจ้าของหน้าจะตรวจก่อนขึ้น':'')+(applied?(' · มี '+applied+' รายการที่ผู้ใช้แจ้งและอนุมัติแล้ว (ป้าย “ตรวจ”)'):'');
-  setSync('ok',label);
+  onPeople(snap(mergedPeople));
+  updateLocalBar();
+
+  var localCnt=Object.keys(state.localEdits).length;
+  setSync('ok',localCnt?('แก้ไขในเครื่อง '+localCnt+' รายการ'):label);
 }
 boot();
 })();
