@@ -369,9 +369,9 @@ a:hover{text-decoration:underline}
   border-radius:999px;padding:0 16px;color:var(--ink);
 }
 .tools .search::placeholder{color:var(--ink-3)}
-.roster{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.roster{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:clip}
 .rhead,.row{display:grid;grid-template-columns:54px minmax(190px,1.5fr) 66px 148px 78px minmax(170px,1.4fr) 164px;gap:8px;align-items:center;padding:9px 12px}
-.rhead{background:var(--surface-2);font-size:12.5px;font-weight:600;color:var(--ink-3);position:sticky;top:64px;z-index:2;border-bottom:1px solid var(--line)}
+.rhead{background:var(--surface-2);font-size:12.5px;font-weight:600;color:var(--ink-3);position:sticky;top:64px;z-index:2;border-bottom:1px solid var(--line);border-radius:13px 13px 0 0}
 .row{border-top:1px solid var(--line);background:var(--surface);transition:background .12s}
 .row:hover{background:rgba(255,255,255,.02)}
 .row[data-s="called"]{box-shadow:inset 3px 0 0 var(--called)}
