@@ -627,7 +627,7 @@ a:hover{text-decoration:underline}
   <section class="panel" id="sec-roster" aria-labelledby="h-roster">
     <header>
       <h2 id="h-roster">รายชื่อและสถานที่เรียกบรรจุ</h2>
-      <p class="hint">ผู้ที่ยังรอเรียกบรรจุ (รอบ 6 เป็นต้นไป) สามารถแก้ไขสถานะ รอบ สถานที่ จังหวัดเป้าหมาย 1–3 คะแนน และหมายเหตุได้ทันทีในหน้านี้ (บันทึกในเบราว์เซอร์พร้อมส่งออก data.json) หรือกด “แจ้งอัปเดต” เพื่อส่งเข้า Google Sheet ส่วนรายชื่อที่เรียกบรรจุไปแล้วในรอบ 1–5 แก้ไม่ได้</p>
+      <p class="hint">ผู้ที่ยังรอเรียกบรรจุ (รอบ 6 เป็นต้นไป) สามารถกรอกข้อมูลหรือแก้ไขเป็นฉบับร่าง แล้วกด “ส่งตรวจสอบทางอีเมล” เพื่อส่งให้ผู้ดูแลตรวจสอบก่อนอัปเดตขึ้นเว็บจริง ส่วนรายชื่อที่เรียกบรรจุไปแล้วในรอบ 1–5 แก้ไม่ได้</p>
     </header>
     <div class="tools">
       <input class="search" id="q" type="search" placeholder="ค้นหาชื่อ เลขสอบ ลำดับ จังหวัด หรือหน่วยงาน" aria-label="ค้นหา">
@@ -642,10 +642,14 @@ a:hover{text-decoration:underline}
       <span class="small muted num" id="shown"></span>
     </div>
     <div class="localbar" id="localBar">
-      <span id="localInfo" class="muted">แก้ไขข้อมูลผู้ที่ยังรอเรียก (รอบ 6 เป็นต้นไป) ได้ทันที ระบบจะบันทึกไว้ในเครื่องนี้</span>
+      <div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 280px">
+        <span id="localInfo" class="muted">แก้ไขข้อมูลผู้ที่ยังรอเรียก (รอบ 6 เป็นต้นไป) เป็นฉบับร่าง แล้วส่งให้ผู้ดูแลตรวจสอบทางอีเมลก่อนอัปเดตขึ้นเว็บจริง</span>
+        <span id="emailStatus" class="hint" role="status" hidden></span>
+      </div>
       <div class="acts">
-        <button class="btn sm primary" id="exportBtn" type="button">ส่งออก data.json</button>
-        <button class="btn sm" id="clearLocalBtn" type="button" hidden>ล้างการแก้ไขในเครื่อง</button>
+        <button class="btn sm primary" id="sendEmailBtn" type="button">ส่งตรวจสอบทางอีเมล</button>
+        <button class="btn sm" id="mailtoBtn" type="button" hidden>เปิดแอปเมล (mailto:)</button>
+        <button class="btn sm" id="clearLocalBtn" type="button" hidden>ล้างฉบับร่าง</button>
       </div>
     </div>
     <div class="roster" id="roster" role="list">
@@ -668,7 +672,8 @@ a:hover{text-decoration:underline}
   <footer class="foot">
     <p><b>ที่มาของข้อมูล</b> รายชื่อและลำดับมาจากประกาศบัญชีผู้สอบแข่งขันได้ฉบับ 27 ก.ค. 2569 (ศูนย์สอบ จ.นครปฐม) ส่วนรอบ สถานที่เรียกบรรจุ และคะแนนมาจากชีตสถิติการบรรจุปี 2568 ที่ผู้สอบช่วยกันกรอก ยังไม่ได้ยืนยันกับหน่วยงาน แถวที่มีป้าย “ตรวจ” คือจุดที่ชีตขัดกันเอง</p>
     <p><b>ทำไมมีคนนอกบัญชีใหม่</b> กสถ. ยกเลิกบัญชีเดิมและจัดลำดับใหม่เมื่อ 27 ก.ค. 2569 หลังตรวจพบคะแนนบางรายไม่ตรงกับกระดาษคำตอบ ผู้ที่ไม่ผ่านเกณฑ์ขั้นต่ำ ภาค ก และ ข ถูกตัดออกจากบัญชี อ่านเพิ่มที่ <a href="https://www.thaipbs.or.th/news/content/508558" target="_blank" rel="noopener">Thai PBS</a> และ <a href="https://www.bangkokbiznews.com/politics/1245112" target="_blank" rel="noopener">กรุงเทพธุรกิจ</a></p>
-    <p><b>การคาดการณ์</b> เป็นการประมาณจากจังหวะที่ผ่านมา ไม่ใช่คำตอบจากหน่วยงาน อายุบัญชีและวันเริ่มนับต้องตรวจกับประกาศ กสถ. ฉบับจริง รายชื่อและสถานะหลักอ่านจากไฟล์ data.json ซึ่งเจ้าของอัปเดตเอง ส่วนข้อมูลที่ผู้เข้าชมแจ้งและเจ้าของอนุมัติแล้วจะแสดงทับเฉพาะคนที่ยังอยู่ในสถานะรอเรียก (แถวที่มีป้าย “ตรวจ”) และยังไม่ได้ยืนยันกับหน่วยงาน</p>
+    <p><b>การคาดการณ์</b> เป็นการประมาณจากจังหวะที่ผ่านมา ไม่ใช่คำตอบจากหน่วยงาน อายุบัญชีและวันเริ่มนับต้องตรวจกับประกาศ กสถ. ฉบับจริง รายชื่อและสถานะหลักอ่านจากไฟล์ data.json ซึ่งผู้ดูแลตรวจสอบและอัปเดตเองหลังรับแจ้งทางอีเมล</p>
+    <p style="padding-top:4px"><button class="btn sm" id="exportBtn" type="button" style="opacity:.78">สำหรับผู้ดูแล: ส่งออก data.json</button></p>
   </footer>
 </div>
 <div class="tip" id="tip" hidden></div>
@@ -688,7 +693,7 @@ var state = {
   db:null, people:new Map(), rounds:new Map(), settings:Object.assign({}, DEFAULTS), settingsExists:false,
   loaded:{people:false, rounds:false}, readOnly:false, filter:'all', q:'', group:'place',
   pending:0, myRank:null, canEdit:true, isOwner:false, uid:null, my:{}, reports:new Map(),
-  api:'', baseData:null, baseWaiting:new Set(), serverPeople:new Map(), serverRounds:new Map(),
+  api:'', ownerEmail:'', baseData:null, baseWaiting:new Set(), serverPeople:new Map(), serverRounds:new Map(),
   localEdits:{}, localRounds:{}, minEditRound:6, baseLabel:''
 };
 
@@ -1074,26 +1079,144 @@ function renderBanner(){
   var localCnt=Object.keys(state.localEdits).length;
   var applied=state.approvedCount||0;
   b.hidden=false; b.className='banner';
-  b.textContent='ข้อมูลตั้งต้น '+state.baseLabel+' · ผู้ที่ยังรอเรียกบรรจุ (รอบ '+state.minEditRound+' เป็นต้นไป) แก้ไขข้อมูลได้ทันทีในหน้านี้'+(state.api?' และส่งเข้า Google Sheet ให้เจ้าของอนุมัติได้':' (บันทึกในเครื่องพร้อมส่งออก data.json หรือเชื่อม Google Sheet ได้ตาม SETUP.md)')+(applied?(' · มี '+applied+' รายการที่อนุมัติจาก Google Sheet แล้ว'):'')+(localCnt?(' · มี '+localCnt+' รายการที่แก้ไขไว้ในเครื่องนี้'):'');
+  b.textContent='ข้อมูลตั้งต้น '+state.baseLabel+' · ผู้ที่ยังรอเรียกบรรจุ (รอบ '+state.minEditRound+' เป็นต้นไป) สามารถกรอกแก้ไขเป็นฉบับร่างแล้วส่งให้ผู้ดูแลตรวจสอบทางอีเมลก่อนอัปเดตขึ้นหน้าเว็บจริง'+(applied?(' · มี '+applied+' รายการที่อนุมัติแล้ว'):'')+(localCnt?(' · มีฉบับร่างรอส่งตรวจสอบ '+localCnt+' รายการ'):'');
 }
 function updateLocalBar(){
-  var info=$('#localInfo'), clr=$('#clearLocalBtn');
+  var info=$('#localInfo'), clr=$('#clearLocalBtn'), mailtoBtn=$('#mailtoBtn');
   if(!info) return;
   var pc=Object.keys(state.localEdits).length;
   var rc=Object.keys(state.localRounds).length;
   var has=pc>0||rc>0;
   if(clr) clr.hidden=!has;
+  if(mailtoBtn) mailtoBtn.hidden=!(has && state.ownerEmail);
   if(has){
     var parts=[];
     if(pc) parts.push('รายชื่อ '+pc+' คน');
     if(rc) parts.push('รอบเรียก '+rc+' รอบ');
-    info.innerHTML='<b>แก้ไขในเครื่องแล้ว '+esc(parts.join(' · '))+'</b> (เก็บในเบราว์เซอร์นี้ กด “ส่งออก data.json” เพื่อนำไปอัปเดตขึ้นเว็บ)';
+    info.innerHTML='<b>มีฉบับร่างรอส่งตรวจสอบ '+esc(parts.join(' · '))+'</b> — ข้อมูลยังไม่ถูกอัปเดตขึ้นเว็บจริง กด “ส่งตรวจสอบทางอีเมล” เพื่อส่งให้ผู้ดูแลยืนยันก่อน';
   } else {
-    info.textContent=state.api
-      ? 'เชื่อมต่อ Google Sheet แล้ว · แก้ไขผู้ที่ยังรอเรียก (รอบ '+state.minEditRound+'+) ในเครื่องได้ทันที หรือกด “แจ้งอัปเดต” เพื่อส่งให้เจ้าของอนุมัติ'
-      : 'แก้ไขข้อมูลผู้ที่ยังรอเรียก (รอบ '+state.minEditRound+' เป็นต้นไป) ได้ทันที ระบบจะบันทึกในเบราว์เซอร์นี้ พร้อมส่งออกเป็น data.json';
+    info.textContent='แก้ไขข้อมูลผู้ที่ยังรอเรียก (รอบ '+state.minEditRound+' เป็นต้นไป) ในตารางด้านล่างเป็นฉบับร่าง แล้วกด “ส่งตรวจสอบทางอีเมล” เพื่อให้ผู้ดูแลตรวจสอบก่อนอัปเดตขึ้นเว็บจริง';
   }
   renderBanner();
+}
+function formatPersonChangeLine(id,data){
+  var base=state.serverPeople.get(id)||state.people.get(id)||{};
+  var rank=base.rank!=null?('ลำดับ '+base.rank):'นอกบัญชี';
+  var name=base.name||'';
+  var parts=[];
+  if(data.status) parts.push('สถานะ: '+(STATUS_LABEL[data.status]||data.status));
+  if(data.round!=null) parts.push('รอบ: '+data.round);
+  if(data.place) parts.push('สถานที่: '+data.place+(data.placeProv?' ('+data.placeProv+')':''));
+  var wishes=[data.wish1,data.wish2,data.wish3].filter(Boolean);
+  if(wishes.length) parts.push('เป้าหมายจังหวัด: '+wishes.join(', '));
+  if(data.province) parts.push('จังหวัดที่อยู่: '+data.province);
+  var scores=[];
+  if(data.a!=null) scores.push('ก='+data.a);
+  if(data.b!=null) scores.push('ข='+data.b);
+  if(data.c!=null) scores.push('ค='+data.c);
+  if(scores.length) parts.push('คะแนน: '+scores.join(', '));
+  if(data.note) parts.push('หมายเหตุ: '+data.note);
+  return '- '+rank+' '+name+' | '+(parts.length?parts.join(' · '):'แก้ไขข้อมูล');
+}
+function buildBatchEmailPayload(){
+  var pIds=Object.keys(state.localEdits);
+  var rIds=Object.keys(state.localRounds);
+  var total=pIds.length+rIds.length;
+  var lines=['แจ้งขอตรวจสอบและอัปเดตข้อมูลบัญชีนักวิชาการคอมพิวเตอร์ กลาง 3 (CRZ3CT)','เวลาส่ง: '+new Date().toLocaleString('th-TH'),''];
+  var jsonPeople=[];
+  if(pIds.length){
+    lines.push('=== รายการแก้ไขรายชื่อ ('+pIds.length+' คน) ===');
+    pIds.forEach(function(id){
+      var merged=state.people.get(id)||{};
+      var ed=state.localEdits[id]||{};
+      lines.push(formatPersonChangeLine(id,merged));
+      jsonPeople.push({id:id,rank:merged.rank,name:merged.name,patch:ed});
+    });
+    lines.push('');
+  }
+  var jsonRounds=[];
+  if(rIds.length){
+    lines.push('=== รายการแก้ไขรอบเรียก ('+rIds.length+' รอบ) ===');
+    rIds.forEach(function(k){
+      var rd=state.localRounds[k];
+      lines.push('- รอบ '+rd.n+(rd.date?(' · วันที่ '+rd.date):' · ยังไม่ระบุวันที่'));
+      jsonRounds.push(rd);
+    });
+    lines.push('');
+  }
+  var jsonSummary=JSON.stringify({people:jsonPeople,rounds:jsonRounds},null,2);
+  return {
+    count:total,
+    pIds:pIds,
+    subject:'[CRZ3CT] ขอตรวจสอบอัปเดตข้อมูลบัญชี กลาง 3 ('+total+' รายการ)',
+    text:lines.join('\n'),
+    jsonSummary:jsonSummary
+  };
+}
+function openMailtoFallback(subject,bodyText){
+  if(!state.ownerEmail) return;
+  var full=bodyText;
+  if(full.length>1800) full=full.slice(0,1800)+'\n...(ตัดข้อความบางส่วนเนื่องจากยาวเกินกำหนด)';
+  var href='mailto:'+encodeURIComponent(state.ownerEmail)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(full);
+  window.location.href=href;
+}
+function sendViaFormSubmit(subject,text,jsonSummary,btn,statusEl,onDone){
+  if(!state.ownerEmail){
+    if(statusEl){ statusEl.hidden=false; statusEl.textContent='ยังไม่ได้ตั้งค่าอีเมลผู้ดูแลใน config.js'; }
+    return;
+  }
+  if(btn) btn.disabled=true;
+  if(statusEl){ statusEl.hidden=false; statusEl.style.color='var(--accent)'; statusEl.textContent='กำลังส่งข้อมูลไปยังอีเมลผู้ดูแลเพื่อตรวจสอบ…'; }
+  var endpoint='https://formsubmit.co/ajax/'+encodeURIComponent(state.ownerEmail);
+  var payload={
+    _subject:subject,
+    _template:'box',
+    _captcha:'false',
+    รายละเอียดการแจ้งอัปเดต:text,
+    ข้อมูล_JSON_สำหรับผู้ดูแล:jsonSummary
+  };
+  fetch(endpoint,{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(payload)
+  })
+  .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,data:j}; }); })
+  .then(function(res){
+    if(!res.ok || (res.data && res.data.success==='false')) throw new Error((res.data&&res.data.message)||'send_failed');
+    if(onDone) onDone();
+    if(statusEl){
+      statusEl.hidden=false;
+      statusEl.style.color='var(--accent)';
+      statusEl.textContent='ส่งข้อมูลให้ผู้ดูแลตรวจสอบทางอีเมลเรียบร้อยแล้ว ข้อมูลจะอัปเดตบนหน้าเว็บหลังผู้ดูแลยืนยัน';
+    }
+    setSync('ok','ส่งตรวจสอบทางอีเมลแล้ว');
+  })
+  .catch(function(){
+    if(statusEl){
+      statusEl.hidden=false;
+      statusEl.style.color='var(--warn-ink)';
+      statusEl.innerHTML='ส่งอัตโนมัติไม่สำเร็จ (อาจติดตัวบล็อกโฆษณาหรือเครือข่าย) — กดปุ่ม <b>เปิดแอปเมล (mailto:)</b> เพื่อส่งแทนได้ทันที';
+    }
+    var mBtn=$('#mailtoBtn');
+    if(mBtn && state.ownerEmail) mBtn.hidden=false;
+  })
+  .then(function(){ if(btn) btn.disabled=false; });
+}
+function submitLocalEditsByEmail(){
+  var stEl=$('#emailStatus'), btn=$('#sendEmailBtn');
+  var pack=buildBatchEmailPayload();
+  if(!pack.count){
+    if(stEl){
+      stEl.hidden=false;
+      stEl.style.color='var(--warn-ink)';
+      stEl.textContent='ยังไม่มีรายการที่แก้ไข — กรุณาแก้ไขข้อมูลผู้ที่ยังรอเรียก (รอบ '+state.minEditRound+'+) อย่างน้อย 1 รายการในตารางด้านล่างก่อนกดส่งตรวจสอบ';
+    }
+    return;
+  }
+  sendViaFormSubmit(pack.subject,pack.text,pack.jsonSummary,btn,stEl,function(){
+    pack.pIds.forEach(function(id){ state.my[id]=true; patchRow(id); });
+    safeLS('set','crz3ct.sent',JSON.stringify(state.my));
+  });
 }
 function exportDataJson(){
   if(!state.baseData) return;
@@ -1266,16 +1389,27 @@ function buildReport(id,o){
     if(pv&&!F.placeProv.value) syncProvinceSelect(F.placeProv,pv);
   });
   var acts=h('div',{class:'acts'});
-  F.saveLocal=h('button',{class:state.api?'btn sm':'btn primary sm',type:'button',text:'บันทึกในเครื่องนี้'});
-  F.send=h('button',{class:'btn primary sm',type:'button',text:'ส่งเข้า Google Sheet (รออนุมัติ)'});
-  F.send.hidden=!state.api;
+  var canSend=!!(state.api||state.ownerEmail);
+  F.send=h('button',{class:'btn primary sm',type:'button',text:state.api?'ส่งเข้า Google Sheet (รออนุมัติ)':'ส่งตรวจสอบทางอีเมล'});
+  F.send.hidden=!canSend;
+  F.saveLocal=h('button',{class:canSend?'btn sm':'btn primary sm',type:'button',text:'บันทึกฉบับร่างในเครื่อง'});
+  F.mailto=h('button',{class:'btn sm',type:'button',text:'เปิดแอปเมล (mailto:)'});
+  F.mailto.hidden=!state.ownerEmail;
   F.msg=h('span',{class:'hint',role:'status'});
-  if(state.api){ acts.appendChild(F.send); acts.appendChild(F.saveLocal); }
+  if(canSend){ acts.appendChild(F.send); acts.appendChild(F.saveLocal); if(state.ownerEmail) acts.appendChild(F.mailto); }
   else { acts.appendChild(F.saveLocal); }
   acts.appendChild(F.msg);
   rep.appendChild(acts);
   F.saveLocal.addEventListener('click',function(){ applyReportLocally(id,F); });
   F.send.addEventListener('click',function(){ submitReport(id,F); });
+  F.mailto.addEventListener('click',function(){
+    var data=readReportForm(F), err=validatePayload(data);
+    if(err){ F.msg.textContent=err; return; }
+    var p=state.people.get(id)||{};
+    var subj='[CRZ3CT] แจ้งอัปเดตลำดับ '+(p.rank||'')+' '+(p.name||'');
+    var txt='แจ้งขอตรวจสอบข้อมูลบัญชี กลาง 3\nเวลาส่ง: '+new Date().toLocaleString('th-TH')+'\n\n'+formatPersonChangeLine(id,data);
+    openMailtoFallback(subj,txt);
+  });
   o.row.appendChild(rep); o.rep=rep; o.repF=F; rep.hidden=true;
 }
 function readReportForm(F){
@@ -1311,14 +1445,24 @@ function applyReportLocally(id,F){
   var err=validatePayload(data);
   if(err){ msg.textContent=err; return; }
   saveLocalPerson(id,data);
-  msg.textContent='บันทึกในเครื่องเรียบร้อยแล้ว กราฟและตารางอัปเดตทันที (กด “ส่งออก data.json” เพื่อบันทึกไฟล์ถาวร)';
+  msg.textContent='บันทึกฉบับร่างในเครื่องแล้ว กด “ส่งตรวจสอบทางอีเมล” เพื่อส่งให้ผู้ดูแลตรวจสอบก่อนอัปเดตขึ้นเว็บจริง';
 }
 function postSuggestion(id,data,btn,msg){
   var p=state.people.get(id);
-  if(!state.api){ msg.textContent='ยังไม่ได้ตั้งค่า Google Apps Script URL ใน config.js'; return; }
   if(!p||!isEditablePerson(id)){ msg.textContent='รายชื่อนี้ไม่ได้อยู่ในกลุ่มรอเรียก (รอบ '+state.minEditRound+'+)'; return; }
   var err=validatePayload(data);
   if(err){ msg.textContent=err; return; }
+  if(!state.api && state.ownerEmail){
+    saveLocalPerson(id,data);
+    var subj='[CRZ3CT] แจ้งอัปเดตลำดับ '+(p.rank||'')+' '+(p.name||'');
+    var txt='แจ้งขอตรวจสอบข้อมูลบัญชีนักวิชาการคอมพิวเตอร์ กลาง 3\nเวลาส่ง: '+new Date().toLocaleString('th-TH')+'\n\n'+formatPersonChangeLine(id,data);
+    var js=JSON.stringify({id:id,rank:p.rank,name:p.name,patch:data},null,2);
+    sendViaFormSubmit(subj,txt,js,btn,msg,function(){
+      state.my[id]=true; safeLS('set','crz3ct.sent',JSON.stringify(state.my)); patchRow(id);
+    });
+    return;
+  }
+  if(!state.api){ msg.textContent='ยังไม่ได้ตั้งค่าอีเมลผู้ดูแลหรือ Google Apps Script URL ใน config.js'; return; }
   var body=Object.assign({rank:p.rank,name:p.name,website:''},data);
   if(btn) btn.disabled=true;
   msg.textContent='กำลังส่งเข้า Google Sheet…';
@@ -1432,11 +1576,12 @@ function buildDetail(id,o){
   textField('c','คะแนนภาค ค','number');
   textField('note','หมายเหตุ','text','wide');
   var acts=h('div',{class:'acts'});
-  var sendBtn=h('button',{class:'btn primary sm',type:'button',text:'ส่งข้อมูลนี้เข้า Google Sheet'});
-  sendBtn.hidden=!state.api;
+  var canSend=!!(state.api||state.ownerEmail);
+  var sendBtn=h('button',{class:'btn primary sm',type:'button',text:state.api?'ส่งข้อมูลนี้เข้า Google Sheet':'ส่งตรวจสอบทางอีเมล'});
+  sendBtn.hidden=!canSend;
   var resetBtn=h('button',{class:'btn sm',type:'button',text:'รีเซ็ตแถวนี้'});
   resetBtn.hidden=true;
-  var msg=h('span',{class:'hint',role:'status',text:'บันทึกในเครื่องอัตโนมัติ (เฉพาะผู้ที่ยังรอเรียก รอบ '+state.minEditRound+' เป็นต้นไป)'});
+  var msg=h('span',{class:'hint',role:'status',text:'บันทึกเป็นฉบับร่างในเครื่อง (กด “ส่งตรวจสอบทางอีเมล” เพื่อส่งให้ผู้ดูแลตรวจสอบก่อนอัปเดตขึ้นเว็บจริง)'});
   sendBtn.addEventListener('click',function(){
     var p=state.people.get(id)||{};
     var data={
@@ -1478,7 +1623,7 @@ function patchRow(id){
   o.rbtn.hidden=!editable;
   if(!editable&&o.rep&&!o.rep.hidden){ o.rep.hidden=true; o.rbtn.setAttribute('aria-expanded','false'); o.rbtn.textContent='แจ้งอัปเดต'; }
   o.more.textContent=(o.det&&!o.det.hidden)?'ปิด':(editable?'แก้ไข':'รายละเอียด');
-  o.pend.hidden=!(editable&&state.api&&state.my[id]);
+  o.pend.hidden=!(editable&&(state.api||state.ownerEmail)&&state.my[id]);
   if(o.detInputs){
     Object.keys(o.detInputs).forEach(function(k){
       var inp=o.detInputs[k];
@@ -1491,7 +1636,7 @@ function patchRow(id){
     });
     if(o.detActs) o.detActs.hidden=!editable;
     if(o.detReset) o.detReset.hidden=!state.localEdits[id];
-    if(o.detSend) o.detSend.hidden=!state.api;
+    if(o.detSend) o.detSend.hidden=!(state.api||state.ownerEmail);
   }
 }
 function buildRoundOptions(sel,val,minR){
@@ -1629,6 +1774,16 @@ function bindUi(){
     var n=Math.max(maxExisting+1,state.minEditRound);
     saveLocalRound(n,{n:n,date:'',note:''});
   });
+  $('#sendEmailBtn').addEventListener('click',submitLocalEditsByEmail);
+  $('#mailtoBtn').addEventListener('click',function(){
+    var pack=buildBatchEmailPayload();
+    if(!pack.count){
+      var stEl=$('#emailStatus');
+      if(stEl){ stEl.hidden=false; stEl.style.color='var(--warn-ink)'; stEl.textContent='ยังไม่มีรายการที่แก้ไขในฉบับร่าง'; }
+      return;
+    }
+    openMailtoFallback(pack.subject,pack.text);
+  });
   $('#exportBtn').addEventListener('click',exportDataJson);
   $('#clearLocalBtn').addEventListener('click',clearAllLocalEdits);
   $('#heroCheckBtn').addEventListener('click',focusMyRank);
@@ -1672,7 +1827,9 @@ async function boot(){
   bindUi();
   updateCountdown();
   state.readOnly=true; state.canEdit=false;
-  state.api=(window.CRZ3CT_API||'').trim(); state.uid=state.api?'web':null;
+  state.api=(window.CRZ3CT_API||'').trim();
+  state.ownerEmail=(window.CRZ3CT_OWNER_EMAIL||'').trim();
+  state.uid=(state.api||state.ownerEmail)?'web':null;
   try{ state.my=JSON.parse(safeLS('get','crz3ct.sent')||'{}')||{}; }catch(e){ state.my={}; }
   var aAdd=document.getElementById('aAdd'); if(aAdd){ var d=aAdd.closest('details'); if(d) d.hidden=true; else aAdd.hidden=true; }
   var res;
